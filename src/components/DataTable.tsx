@@ -1,8 +1,10 @@
 "use client";
 
-import { useState, useMemo, useCallback, Fragment } from "react";
+import { useState, useMemo, useCallback, useEffect, useRef, Fragment } from "react";
 import { Button } from "./Button";
 import { FieldInput } from "./FieldInput";
+import gsap from "gsap";
+import { motionEnabled } from "../lib/motion";
 
 export interface Column<T> {
   key: keyof T | string;
@@ -30,6 +32,8 @@ export interface DataTableProps<T> {
   dense?: boolean;
   striped?: boolean;
   showPagination?: boolean;
+  /** Key of a row to flash as newly inserted (transform only, no layout shift). */
+  highlightKey?: string | null;
 }
 
 export function DataTable<T extends Record<string, unknown> | object>({
@@ -49,10 +53,38 @@ export function DataTable<T extends Record<string, unknown> | object>({
   dense = false,
   striped = false,
   showPagination = true,
+  highlightKey,
 }: DataTableProps<T>) {
   const [currentPage, setCurrentPage] = useState(1);
   const [sortConfig, setSortConfig] = useState<{ key: string; direction: "asc" | "desc" } | null>(null);
   const [globalFilter, setGlobalFilter] = useState("");
+
+  const tableRef = useRef<HTMLTableElement>(null);
+
+  useEffect(() => {
+    if (!highlightKey || !motionEnabled() || !tableRef.current) return;
+    const row = tableRef.current.querySelector<HTMLElement>(`tr[data-row-key="${CSS.escape(highlightKey)}"]`);
+    if (!row) return;
+    const flash = getComputedStyle(document.documentElement).getPropertyValue("--color-brand-primary-light").trim();
+    const rgb = flash.match(/[0-9a-f]{2}/gi)?.map((hex) => parseInt(hex, 16));
+    if (!rgb || rgb.length < 3) return;
+    const previousTransition = row.style.transition;
+    row.style.transition = "none";
+    gsap.fromTo(
+      row,
+      { y: -6, backgroundColor: `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 1)` },
+      {
+        y: 0,
+        backgroundColor: `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0)`,
+        duration: 0.45,
+        ease: "power2.out",
+        clearProps: "backgroundColor,transform",
+        onComplete: () => {
+          row.style.transition = previousTransition;
+        },
+      },
+    );
+  }, [highlightKey, data]);
 
   const processedData = useMemo(() => {
     let result = [...data];
@@ -181,6 +213,7 @@ export function DataTable<T extends Record<string, unknown> | object>({
         style={{ overflowX: "auto", border: "1px solid var(--color-border-primary)", borderRadius: "var(--radius-md)" }}
       >
         <table
+          ref={tableRef}
           style={{
             width: "100%",
             borderCollapse: "collapse",
@@ -270,6 +303,7 @@ export function DataTable<T extends Record<string, unknown> | object>({
                 return (
                   <Fragment key={rowKey}>
                     <tr
+                      data-row-key={rowKey}
                       style={{
                         background: isSelected
                           ? "var(--color-brand-primary-light)"

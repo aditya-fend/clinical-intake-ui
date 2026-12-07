@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "./Button";
 import { FieldSelect } from "./FieldSelect";
 import { ConsentModal } from "./ConsentModal";
@@ -10,6 +10,8 @@ import { AuditLogViewer, type AuditLogEntry } from "./AuditLogViewer";
 import { IntakeForm, type FormStep } from "./IntakeForm";
 import { DataTable, type Column } from "./DataTable";
 import { useToast, toastHelpers } from "./Toast";
+import gsap from "gsap";
+import { withMotion } from "../lib/motion";
 
 export interface IntakeReceipt {
   referenceId: string;
@@ -286,6 +288,22 @@ export function OperationsConsole({ submitIntake = submitIntakeViaApi }: Operati
   const [showConsent, setShowConsent] = useState(false);
   const [showIntake, setShowIntake] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [lastInsertedId, setLastInsertedId] = useState<string | null>(null);
+  const mainRef = useRef<HTMLElement>(null);
+
+  useEffect(
+    () =>
+      withMotion(() => {
+        const items = mainRef.current?.querySelectorAll<HTMLElement>("[data-entrance]");
+        if (!items?.length) return;
+        gsap.fromTo(
+          items,
+          { y: 10 },
+          { y: 0, duration: 0.3, ease: "power2.out", stagger: 0.06, clearProps: "transform" },
+        );
+      }),
+    [],
+  );
 
   function appendAudit(action: string, resourceId: string, details: Record<string, unknown>) {
     setAuditEntries((entries) => [
@@ -331,6 +349,7 @@ export function OperationsConsole({ submitIntake = submitIntakeViaApi }: Operati
         },
         ...rows,
       ]);
+      setLastInsertedId(receipt.referenceId);
       appendAudit("created", receipt.referenceId, { source: "console", consentGiven: data.consentGiven === true });
       addToast(helpers.success("Intake accepted", `${patient} registered as ${receipt.referenceId}`));
       setShowIntake(false);
@@ -345,6 +364,7 @@ export function OperationsConsole({ submitIntake = submitIntakeViaApi }: Operati
 
   return (
     <main
+      ref={mainRef}
       id="main-content"
       style={{
         maxWidth: "1400px",
@@ -356,6 +376,7 @@ export function OperationsConsole({ submitIntake = submitIntakeViaApi }: Operati
       }}
     >
       <header
+        data-entrance
         style={{
           display: "flex",
           justifyContent: "space-between",
@@ -452,6 +473,7 @@ export function OperationsConsole({ submitIntake = submitIntakeViaApi }: Operati
       )}
 
       <div
+        data-entrance
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))",
@@ -489,6 +511,7 @@ export function OperationsConsole({ submitIntake = submitIntakeViaApi }: Operati
             onSelectionChange={setSelectedRows}
             onRowClick={(row) => addToast(helpers.info("Row Clicked", `Opening ${row.id}`))}
             pageSize={5}
+            highlightKey={lastInsertedId}
             striped
             emptyMessage="No intakes in the queue"
           />

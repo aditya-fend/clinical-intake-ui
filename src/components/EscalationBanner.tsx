@@ -1,6 +1,9 @@
 "use client";
 
 import { Button } from "./Button";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { withMotion } from "../lib/motion";
 
 export type EscalationPriority = "low" | "medium" | "high" | "critical";
 
@@ -119,8 +122,27 @@ export function EscalationBanner({
 }: EscalationBannerProps) {
   const styles = priorityStyles[priority];
 
+  const bannerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(
+    () =>
+      withMotion(() => {
+        const el = bannerRef.current;
+        if (!el) return;
+        const tl = gsap.timeline();
+        tl.fromTo(el, { y: -6 }, { y: 0, duration: 0.22, ease: "power2.out" });
+        if (priority === "high" || priority === "critical") {
+          tl.to(el, { x: -3, duration: 0.07, ease: "power1.inOut" })
+            .to(el, { x: 3, duration: 0.1, ease: "power1.inOut" })
+            .to(el, { x: 0, duration: 0.07, ease: "power1.inOut" });
+        }
+      }),
+    [priority],
+  );
+
   return (
     <div
+      ref={bannerRef}
       role={role}
       aria-live={ariaLive}
       aria-atomic="true"

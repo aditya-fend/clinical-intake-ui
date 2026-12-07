@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Button } from "./Button";
 import { FieldCheckbox } from "./FieldCheckbox";
+import gsap from "gsap";
+import { motionEnabled } from "../lib/motion";
 
 export interface ConsentRecord {
   id: string;
@@ -40,8 +42,11 @@ export function ConsentModal({
   const [accepted, setAccepted] = useState(false);
   const [withdrawalReason, setWithdrawalReason] = useState("");
   const [showWithdrawal, setShowWithdrawal] = useState(false);
+  const [rendered, setRendered] = useState(isOpen);
   const modalRef = useRef<HTMLDivElement>(null);
   const previousActiveElement = useRef<HTMLElement | null>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const backdropRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (isOpen) {
@@ -56,6 +61,37 @@ export function ConsentModal({
       document.body.style.overflow = "";
     };
   }, [isOpen]);
+
+  useEffect(() => {
+    if (isOpen) setRendered(true);
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (isOpen && rendered) modalRef.current?.focus();
+  }, [isOpen, rendered]);
+
+  useEffect(() => {
+    if (!rendered) return;
+    if (!isOpen) {
+      if (!motionEnabled() || !panelRef.current) {
+        setRendered(false);
+        return;
+      }
+      const exit = gsap.timeline({ onComplete: () => setRendered(false) });
+      exit.to(panelRef.current, { y: 8, scale: 0.98, opacity: 0, duration: 0.15, ease: "power1.in" }, 0);
+      if (backdropRef.current) exit.to(backdropRef.current, { autoAlpha: 0, duration: 0.15 }, 0);
+      return () => {
+        exit.kill();
+      };
+    }
+    if (!motionEnabled() || !panelRef.current) return;
+    const enter = gsap.timeline();
+    if (backdropRef.current) enter.fromTo(backdropRef.current, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.18 }, 0);
+    enter.fromTo(panelRef.current, { y: 10, scale: 0.98 }, { y: 0, scale: 1, duration: 0.22, ease: "power2.out" }, 0);
+    return () => {
+      enter.kill();
+    };
+  }, [isOpen, rendered]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -83,7 +119,7 @@ export function ConsentModal({
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, requireExplicitAction, onClose]);
 
-  if (!isOpen) return null;
+  if (!rendered) return null;
 
   const modalContent = (
     <div
@@ -104,6 +140,7 @@ export function ConsentModal({
       }}
     >
       <div
+        ref={backdropRef}
         style={{
           position: "absolute",
           inset: 0,
@@ -114,6 +151,7 @@ export function ConsentModal({
         aria-hidden="true"
       />
       <div
+        ref={panelRef}
         style={{
           position: "relative",
           width: "100%",

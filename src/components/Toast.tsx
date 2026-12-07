@@ -3,6 +3,8 @@
 import { useState, useEffect, useRef, useCallback, createContext, useContext, ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Button } from "./Button";
+import gsap from "gsap";
+import { motionEnabled } from "../lib/motion";
 
 export type ToastType = "success" | "error" | "warning" | "info" | "default";
 
@@ -225,11 +227,37 @@ interface ToastElementProps {
 }
 
 function ToastElement({ toast, styles, duration, onRemove }: ToastElementProps) {
-  const [visible, setVisible] = useState(true);
   const [progress, setProgress] = useState(100);
   const [paused, setPaused] = useState(false);
+  const toastRef = useRef<HTMLDivElement>(null);
+  const dismissedRef = useRef(false);
   const remainingRef = useRef(duration);
   const startedAtRef = useRef(Date.now());
+
+  const dismiss = useCallback(() => {
+    if (dismissedRef.current) return;
+    dismissedRef.current = true;
+    if (!motionEnabled() || !toastRef.current) {
+      onRemove(toast.id);
+      return;
+    }
+    gsap.to(toastRef.current, {
+      xPercent: 100,
+      autoAlpha: 0,
+      duration: 0.18,
+      ease: "power2.in",
+      onComplete: () => onRemove(toast.id),
+    });
+  }, [onRemove, toast.id]);
+
+  useEffect(() => {
+    if (!motionEnabled() || !toastRef.current) return;
+    gsap.fromTo(
+      toastRef.current,
+      { xPercent: 100, autoAlpha: 0 },
+      { xPercent: 0, autoAlpha: 1, duration: 0.22, ease: "power2.out", clearProps: "transform" },
+    );
+  }, []);
 
   useEffect(() => {
     if (toast.persistent || duration <= 0 || paused) return;
@@ -239,12 +267,11 @@ function ToastElement({ toast, styles, duration, onRemove }: ToastElementProps) 
       setProgress((remaining / duration) * 100);
       if (remaining <= 0) {
         clearInterval(interval);
-        setVisible(false);
-        setTimeout(() => onRemove(toast.id), 200);
+        dismiss();
       }
     }, 50);
     return () => clearInterval(interval);
-  }, [paused, toast.id, toast.persistent, duration, onRemove]);
+  }, [paused, toast.id, toast.persistent, duration, dismiss]);
 
   const pause = () => {
     if (toast.persistent) return;
@@ -252,10 +279,9 @@ function ToastElement({ toast, styles, duration, onRemove }: ToastElementProps) 
     setPaused(true);
   };
 
-  if (!visible) return null;
-
   return (
     <div
+      ref={toastRef}
       role={toast["aria-live"] === "assertive" || toast.type === "error" ? "alert" : "status"}
       aria-live={toast["aria-live"] || (toast.type === "error" ? "assertive" : "polite")}
       aria-atomic="true"
@@ -270,9 +296,6 @@ function ToastElement({ toast, styles, duration, onRemove }: ToastElementProps) 
         background: styles.background,
         color: styles.color,
         boxShadow: "var(--shadow-lg)",
-        opacity: visible ? 1 : 0,
-        transform: visible ? "translateX(0)" : "translateX(100%)",
-        transition: "opacity var(--transition-normal), transform var(--transition-normal)",
       }}
       onMouseEnter={pause}
       onMouseLeave={() => !toast.persistent && setPaused(false)}
@@ -291,7 +314,7 @@ function ToastElement({ toast, styles, duration, onRemove }: ToastElementProps) 
             size="sm"
             onClick={() => {
               toast.action!.onClick();
-              onRemove(toast.id);
+              dismiss();
             }}
             style={{ marginTop: "var(--spacing-2)" }}
           >
@@ -302,10 +325,7 @@ function ToastElement({ toast, styles, duration, onRemove }: ToastElementProps) 
       <Button
         variant="ghost"
         size="sm"
-        onClick={() => {
-          setVisible(false);
-          setTimeout(() => onRemove(toast.id), 200);
-        }}
+        onClick={dismiss}
         aria-label={`Dismiss ${toast.title} notification`}
         style={{ flexShrink: 0, padding: "var(--spacing-1)", minWidth: "32px", opacity: 0.7 }}
       >
