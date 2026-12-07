@@ -2,6 +2,8 @@
 
 A governed clinical-intake UI for a fictional healthcare operations console: consent capture, escalation, review states, an audit trail, and a multi-step intake wizard. Built as ordinary React components with explicit state contracts, then proved at page level in a composed "Operations Console" story. Synthetic data only.
 
+Live: [Storybook](https://clinical-intake-storybook.vercel.app) · [App](https://clinical-intake-ui.vercel.app) · [Docs](https://clinical-intake-ui.vercel.app/docs)
+
 Next.js 15 (App Router) · React 19 · TypeScript · Storybook 8 (`@storybook/react-vite`) · Vitest · Playwright · axe-core.
 
 ## Run
