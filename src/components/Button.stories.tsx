@@ -39,14 +39,30 @@ export const FullWidth: Story = { args: { fullWidth: true, children: "Full Width
 export const AllStates: Story = {
   render: () => (
     <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--spacing-4)", alignItems: "center" }}>
-      <Button variant="primary" onClick={fn()}>Primary</Button>
-      <Button variant="secondary" onClick={fn()}>Secondary</Button>
-      <Button variant="ghost" onClick={fn()}>Ghost</Button>
-      <Button variant="destructive" onClick={fn()}>Destructive</Button>
-      <Button variant="primary" size="sm" onClick={fn()}>Small</Button>
-      <Button variant="primary" size="lg" onClick={fn()}>Large</Button>
-      <Button variant="primary" loading onClick={fn()}>Loading</Button>
-      <Button variant="primary" disabled onClick={fn()}>Disabled</Button>
+      <Button variant="primary" onClick={fn()}>
+        Primary
+      </Button>
+      <Button variant="secondary" onClick={fn()}>
+        Secondary
+      </Button>
+      <Button variant="ghost" onClick={fn()}>
+        Ghost
+      </Button>
+      <Button variant="destructive" onClick={fn()}>
+        Destructive
+      </Button>
+      <Button variant="primary" size="sm" onClick={fn()}>
+        Small
+      </Button>
+      <Button variant="primary" size="lg" onClick={fn()}>
+        Large
+      </Button>
+      <Button variant="primary" loading onClick={fn()}>
+        Loading
+      </Button>
+      <Button variant="primary" disabled onClick={fn()}>
+        Disabled
+      </Button>
     </div>
   ),
 };
@@ -54,9 +70,15 @@ export const AllStates: Story = {
 export const KeyboardFocus: Story = {
   render: () => (
     <div style={{ display: "flex", gap: "var(--spacing-4)", flexWrap: "wrap" }}>
-      <Button variant="primary" onClick={fn()}>Tab to me</Button>
-      <Button variant="secondary" onClick={fn()}>And me</Button>
-      <Button variant="ghost" onClick={fn()}>Me too</Button>
+      <Button variant="primary" onClick={fn()}>
+        Tab to me
+      </Button>
+      <Button variant="secondary" onClick={fn()}>
+        And me
+      </Button>
+      <Button variant="ghost" onClick={fn()}>
+        Me too
+      </Button>
     </div>
   ),
   parameters: { a11y: { config: { rules: [{ id: "focus-visible", enabled: true }] } } },
@@ -65,9 +87,15 @@ export const KeyboardFocus: Story = {
 export const NarrowViewport: Story = {
   render: () => (
     <div style={{ width: "320px", display: "flex", flexDirection: "column", gap: "var(--spacing-3)" }}>
-      <Button variant="primary" fullWidth onClick={fn()}>Full Width Primary</Button>
-      <Button variant="secondary" fullWidth onClick={fn()}>Full Width Secondary</Button>
-      <Button variant="ghost" fullWidth onClick={fn()}>Full Width Ghost</Button>
+      <Button variant="primary" fullWidth onClick={fn()}>
+        Full Width Primary
+      </Button>
+      <Button variant="secondary" fullWidth onClick={fn()}>
+        Full Width Secondary
+      </Button>
+      <Button variant="ghost" fullWidth onClick={fn()}>
+        Full Width Ghost
+      </Button>
     </div>
   ),
   parameters: { viewport: { defaultViewport: "mobile1" } },

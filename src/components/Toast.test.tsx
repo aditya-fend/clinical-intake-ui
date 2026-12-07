@@ -1,14 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent, act } from "@testing-library/react";
-import {
-  ToastProvider,
-  useToast,
-  toastHelpers,
-  type ToastContextType,
-  type Toast,
-} from "./Toast";
-
-
+import { ToastProvider, useToast, toastHelpers, type ToastContextType, type Toast } from "./Toast";
 
 function Trigger({ action }: { action: (toast: ToastContextType) => void }) {
   const toast = useToast();
@@ -19,7 +11,7 @@ function renderToast(action: (toast: ToastContextType) => void) {
   return render(
     <ToastProvider>
       <Trigger action={action} />
-    </ToastProvider>
+    </ToastProvider>,
   );
 }
 
@@ -85,7 +77,7 @@ describe("Toast", () => {
           }}
         />
         <Trigger action={(t) => t.clearToasts()} />
-      </ToastProvider>
+      </ToastProvider>,
     );
     fireEvent.click(screen.getAllByRole("button", { name: /show/i })[0]);
     fireEvent.click(screen.getAllByRole("button", { name: /show/i })[1]);
@@ -97,12 +89,18 @@ describe("Toast", () => {
     renderToast(add({ type: "info", title: "Hover", duration: 100 }));
     fireEvent.click(screen.getByRole("button", { name: /show/i }));
     const toast = screen.getByRole("status");
-    act(() => { vi.advanceTimersByTime(50); });
+    act(() => {
+      vi.advanceTimersByTime(50);
+    });
     fireEvent.mouseEnter(toast);
-    act(() => { vi.advanceTimersByTime(500); });
+    act(() => {
+      vi.advanceTimersByTime(500);
+    });
     expect(screen.getByRole("status")).toHaveTextContent(/hover/i);
     fireEvent.mouseLeave(toast);
-    act(() => { vi.advanceTimersByTime(400); });
+    act(() => {
+      vi.advanceTimersByTime(400);
+    });
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
     vi.useRealTimers();
   });

@@ -7,7 +7,10 @@ const states: ReviewState[] = ["pending", "review", "approved", "escalated", "re
 const meta: Meta<typeof ReviewStateIndicator> = {
   title: "Components/ReviewStateIndicator",
   component: ReviewStateIndicator,
-  parameters: { layout: "centered", docs: { description: { component: "Accessible status indicator with loading skeleton and badge variants." } } },
+  parameters: {
+    layout: "centered",
+    docs: { description: { component: "Accessible status indicator with loading skeleton and badge variants." } },
+  },
   tags: ["autodocs"],
   argTypes: {
     state: { control: "select", options: states },
@@ -42,7 +45,9 @@ export const Sizes: Story = {
     <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-4)" }}>
       {(["sm", "md", "lg"] as const).map((size) => (
         <div key={size} style={{ display: "flex", gap: "var(--spacing-4)", alignItems: "center" }}>
-          <span style={{ width: "60px", fontSize: "var(--font-size-caption)", color: "var(--color-text-tertiary)" }}>{size}</span>
+          <span style={{ width: "60px", fontSize: "var(--font-size-caption)", color: "var(--color-text-tertiary)" }}>
+            {size}
+          </span>
           {states.map((state) => (
             <ReviewStateIndicator key={`${size}-${state}`} state={state} size={size} />
           ))}
@@ -76,7 +81,12 @@ export const Clickable: Story = {
   render: () => (
     <div style={{ display: "flex", gap: "var(--spacing-4)", alignItems: "center" }}>
       {states.map((state) => (
-        <ReviewStateIndicator key={state} state={state} onClick={fn()} aria-label={`${state} - click to view details`} />
+        <ReviewStateIndicator
+          key={state}
+          state={state}
+          onClick={fn()}
+          aria-label={`${state} - click to view details`}
+        />
       ))}
     </div>
   ),

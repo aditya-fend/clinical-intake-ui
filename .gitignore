@@ -4,3 +4,7 @@ storybook-static/
 test-results/
 playwright-report/
 *.log
+.vercel
+coverage/
+screenshots/
+*.tsbuildinfo

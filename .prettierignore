@@ -1,0 +1,9 @@
+node_modules/
+.next/
+storybook-static/
+test-results/
+playwright-report/
+coverage/
+screenshots/
+package-lock.json
+public/

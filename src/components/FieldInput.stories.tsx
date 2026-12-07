@@ -1,11 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { fn } from "@storybook/test";
 import { FieldInput } from "./FieldInput";
 
 const meta: Meta<typeof FieldInput> = {
   title: "Components/FieldInput",
   component: FieldInput,
-  parameters: { layout: "centered", docs: { description: { component: "Accessible text input with label, error, hint, and validation states." } } },
+  parameters: {
+    layout: "centered",
+    docs: { description: { component: "Accessible text input with label, error, hint, and validation states." } },
+  },
   tags: ["autodocs"],
   argTypes: {
     type: { control: "select", options: ["text", "email", "password", "number", "tel", "url", "date", "search"] },
@@ -23,7 +25,9 @@ export default meta;
 type Story = StoryObj<typeof FieldInput>;
 
 export const Default: Story = { args: { label: "Email", placeholder: "you@example.com", type: "email" } };
-export const WithError: Story = { args: { label: "Email", value: "invalid", error: "Enter a valid email address", type: "email" } };
+export const WithError: Story = {
+  args: { label: "Email", value: "invalid", error: "Enter a valid email address", type: "email" },
+};
 export const WithHint: Story = { args: { label: "Password", type: "password", hint: "Must be at least 8 characters" } };
 export const Required: Story = { args: { label: "Full Name", required: true, placeholder: "John Doe" } };
 export const Disabled: Story = { args: { label: "Disabled Field", value: "Cannot edit", disabled: true } };

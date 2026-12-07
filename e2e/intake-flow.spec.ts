@@ -4,12 +4,66 @@ const STORYBOOK = "http://localhost:6006";
 const story = (id: string) => `${STORYBOOK}/iframe.html?id=${id}&viewMode=story`;
 
 test.describe("Next.js pages", () => {
-  test("home renders and links to docs", async ({ page }) => {
+  test("home renders the operations console and links to docs", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1, name: /clinical intake ui/i })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: /operations console/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /intake queue/i })).toBeVisible();
+    await expect(page.getByText("RN Maria Santos").first()).toBeVisible();
     await page.getByRole("link", { name: /documentation/i }).click();
     await expect(page).toHaveURL(/\/docs$/);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  });
+
+  test("intake submits through the API and shows the server reference", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "New Intake", exact: true }).click();
+    const intake = page.getByRole("region", { name: /new patient intake/i });
+    await intake.getByLabel("First Name").fill("Avery");
+    await intake.getByLabel("Last Name").fill("Whitfield");
+    await intake.getByLabel("Date of Birth").fill("1984-03-12");
+    await intake.getByLabel("Medical Record Number").fill("MRN-48213");
+    await intake.getByRole("button", { name: "Continue" }).click();
+    await intake.getByLabel("Chief Complaint").fill("Chest pain on exertion");
+    await intake.getByLabel("Priority").selectOption("urgent");
+    await intake.getByLabel("Department").selectOption("cardiology");
+    await intake.getByRole("button", { name: "Submit" }).click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByText("I have read and agree to the above terms").click();
+    await dialog.getByRole("button", { name: /accept & continue/i }).click();
+    await expect(dialog).toBeHidden();
+    await expect(page.getByText(/intake accepted/i)).toBeVisible();
+    await expect(page.getByText(/registered as INTAKE-/i)).toBeVisible();
+    await expect(page.getByText("Avery Whitfield").first()).toBeVisible();
+  });
+
+  test("intake surfaces a server validation error", async ({ page }) => {
+    await page.route("**/api/intake", (route) =>
+      route.fulfill({
+        status: 422,
+        contentType: "application/json",
+        body: JSON.stringify({
+          error: "Validation failed",
+          issues: [{ path: "mrn", message: "Medical record number rejected by server" }],
+        }),
+      }),
+    );
+    await page.goto("/");
+    await page.getByRole("button", { name: "New Intake", exact: true }).click();
+    const intake = page.getByRole("region", { name: /new patient intake/i });
+    await intake.getByLabel("First Name").fill("Avery");
+    await intake.getByLabel("Last Name").fill("Whitfield");
+    await intake.getByLabel("Date of Birth").fill("1984-03-12");
+    await intake.getByLabel("Medical Record Number").fill("MRN-48213");
+    await intake.getByRole("button", { name: "Continue" }).click();
+    await intake.getByLabel("Chief Complaint").fill("Chest pain on exertion");
+    await intake.getByLabel("Priority").selectOption("urgent");
+    await intake.getByLabel("Department").selectOption("cardiology");
+    await intake.getByRole("button", { name: "Submit" }).click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByText("I have read and agree to the above terms").click();
+    await dialog.getByRole("button", { name: /accept & continue/i }).click();
+    await expect(page.getByRole("alert").filter({ hasText: "Server rejected intake (422)" })).toBeVisible();
+    await expect(page.getByRole("alert").filter({ hasText: "Medical record number rejected by server" })).toBeVisible();
   });
 
   test("skip link moves focus to main content", async ({ page }) => {
@@ -48,7 +102,7 @@ test.describe("Page composition console", () => {
   });
 
   test("consent modal: accept records consent", async ({ page }) => {
-    await page.getByRole("button", { name: "New Intake", exact: true }).click();
+    await page.getByRole("button", { name: "Review Consent Policy" }).click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
     await dialog.getByText("I have read and agree to the above terms").click();
@@ -58,15 +112,16 @@ test.describe("Page composition console", () => {
   });
 
   test("consent modal: decline closes without consent", async ({ page }) => {
-    await page.getByRole("button", { name: "New Intake", exact: true }).click();
+    await page.getByRole("button", { name: "Review Consent Policy" }).click();
     const dialog = page.getByRole("dialog");
     await dialog.getByRole("button", { name: /decline/i }).click();
     await expect(dialog).toBeHidden();
+    await expect(page.getByText("Consent Declined")).toBeVisible();
     await expect(page.getByText("Consent Given")).toBeHidden();
   });
 
   test("consent modal: keyboard focus stays inside dialog", async ({ page }) => {
-    await page.getByRole("button", { name: "New Intake", exact: true }).click();
+    await page.getByRole("button", { name: "Review Consent Policy" }).click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
     await expect(dialog).toBeFocused();
@@ -76,7 +131,7 @@ test.describe("Page composition console", () => {
   });
 
   test("sortable header works with keyboard", async ({ page }) => {
-    const header = page.getByRole("columnheader", { name: /actor/i }).first();
+    const header = page.getByRole("columnheader", { name: /patient/i }).first();
     await header.focus();
     await page.keyboard.press("Enter");
     await expect(header).toHaveAttribute("aria-sort", "ascending");

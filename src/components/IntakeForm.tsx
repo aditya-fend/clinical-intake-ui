@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, Fragment } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { z } from "zod";
 import { Button } from "./Button";
 import { FieldInput } from "./FieldInput";
@@ -87,7 +87,10 @@ export function IntakeForm({
   }, [formData, saveDraft]);
 
   const validateField = (field: FormField, value: unknown): string | null => {
-    if (field.required && (value === undefined || value === null || value === "" || (Array.isArray(value) && value.length === 0))) {
+    if (
+      field.required &&
+      (value === undefined || value === null || value === "" || (Array.isArray(value) && value.length === 0))
+    ) {
       return `${field.label} is required`;
     }
     if (field.validation && value !== undefined && value !== null && value !== "") {
@@ -116,8 +119,7 @@ export function IntakeForm({
     return stepErrors;
   };
 
-  const validateStep = (stepIndex: number): boolean =>
-    Object.keys(collectStepErrors(stepIndex)).length === 0;
+  const validateStep = (stepIndex: number): boolean => Object.keys(collectStepErrors(stepIndex)).length === 0;
 
   const handleChange = (name: string, value: unknown) => {
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -183,7 +185,7 @@ export function IntakeForm({
     submitForm(consentGiven);
   };
 
-  const handleConsentSubmit = (accepted: boolean, reason?: string) => {
+  const handleConsentSubmit = (accepted: boolean) => {
     const newRecord: ConsentRecord = {
       id: crypto.randomUUID(),
       version: consentConfig!.version,
@@ -199,12 +201,6 @@ export function IntakeForm({
     }
   };
 
-  const handleConsentWithdraw = (record: ConsentRecord) => {
-    setConsentRecords((prev) =>
-      prev.map((r) => (r.id === record.id ? { ...r, withdrawnAt: new Date().toISOString() } : r))
-    );
-  };
-
   const currentStepData = steps[currentStep];
   const visibleFields = currentStepData.fields.filter((field) => {
     if (!field.dependsOn) return true;
@@ -215,7 +211,13 @@ export function IntakeForm({
     return (
       <div style={{ padding: "var(--spacing-8)", textAlign: "center" }}>
         <ReviewStateIndicator state="approved" size="lg" label="Submitted Successfully" />
-        <p style={{ marginTop: "var(--spacing-4)", fontSize: "var(--font-size-body-lg)", color: "var(--color-text-secondary)" }}>
+        <p
+          style={{
+            marginTop: "var(--spacing-4)",
+            fontSize: "var(--font-size-body-lg)",
+            color: "var(--color-text-secondary)",
+          }}
+        >
           Your intake form has been submitted. Reference: {String(formData.referenceId ?? "N/A")}
         </p>
       </div>
@@ -237,7 +239,16 @@ export function IntakeForm({
       <nav aria-label="Form progress" style={{ marginBottom: "var(--spacing-8)" }}>
         <ol style={{ display: "flex", gap: "var(--spacing-4)", listStyle: "none", padding: 0, margin: 0 }}>
           {steps.map((step, index) => (
-            <li key={step.id} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: "var(--spacing-2)" }}>
+            <li
+              key={step.id}
+              style={{
+                flex: 1,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                gap: "var(--spacing-2)",
+              }}
+            >
               <div
                 style={{
                   width: "32px",
@@ -248,7 +259,12 @@ export function IntakeForm({
                   justifyContent: "center",
                   fontWeight: 600,
                   fontSize: "var(--font-size-body-sm)",
-                  background: index < currentStep ? "var(--color-semantic-success)" : index === currentStep ? "var(--color-brand-primary)" : "var(--color-surface-secondary)",
+                  background:
+                    index < currentStep
+                      ? "var(--color-semantic-success)"
+                      : index === currentStep
+                        ? "var(--color-brand-primary)"
+                        : "var(--color-surface-secondary)",
                   color: index <= currentStep ? "var(--color-text-inverse)" : "var(--color-text-tertiary)",
                   border: "2px solid",
                   borderColor: index <= currentStep ? "transparent" : "var(--color-border-primary)",
@@ -257,7 +273,15 @@ export function IntakeForm({
                 aria-current={index === currentStep ? "step" : undefined}
               >
                 {index < currentStep ? (
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="3"
+                    aria-hidden="true"
+                  >
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                 ) : (
@@ -292,7 +316,10 @@ export function IntakeForm({
 
       <form onSubmit={(e) => e.preventDefault()} noValidate>
         <section aria-labelledby={`step-${currentStepData.id}-heading`}>
-          <h2 id={`step-${currentStepData.id}-heading`} style={{ fontSize: "var(--font-size-h3)", marginBottom: "var(--spacing-6)" }}>
+          <h2
+            id={`step-${currentStepData.id}-heading`}
+            style={{ fontSize: "var(--font-size-h3)", marginBottom: "var(--spacing-6)" }}
+          >
             {currentStepData.title}
           </h2>
 
@@ -346,7 +373,14 @@ export function IntakeForm({
                           }}
                         >
                           {field.label}
-                          {field.required && <span style={{ color: "var(--color-semantic-error)", marginLeft: "var(--spacing-1)" }} aria-hidden="true">*</span>}
+                          {field.required && (
+                            <span
+                              style={{ color: "var(--color-semantic-error)", marginLeft: "var(--spacing-1)" }}
+                              aria-hidden="true"
+                            >
+                              *
+                            </span>
+                          )}
                         </label>
                       )}
                       <textarea
@@ -376,18 +410,51 @@ export function IntakeForm({
                           boxSizing: "border-box",
                         }}
                       />
-                      {error && <span id={`${field.name}-error`} role="alert" style={{ fontSize: "var(--font-size-body-sm)", color: "var(--color-semantic-error)" }}>{error}</span>}
-                      {field.hint && !error && <span id={`${field.name}-hint`} style={{ fontSize: "var(--font-size-caption)", color: "var(--color-text-tertiary)" }}>{field.hint}</span>}
+                      {error && (
+                        <span
+                          id={`${field.name}-error`}
+                          role="alert"
+                          style={{ fontSize: "var(--font-size-body-sm)", color: "var(--color-semantic-error)" }}
+                        >
+                          {error}
+                        </span>
+                      )}
+                      {field.hint && !error && (
+                        <span
+                          id={`${field.name}-hint`}
+                          style={{ fontSize: "var(--font-size-caption)", color: "var(--color-text-tertiary)" }}
+                        >
+                          {field.hint}
+                        </span>
+                      )}
                     </div>
                   );
                 default:
-                  return <FieldInput key={field.name} type={field.type} {...fieldProps} value={typeof fieldValue === "string" || typeof fieldValue === "number" ? String(fieldValue) : undefined} />;
+                  return (
+                    <FieldInput
+                      key={field.name}
+                      type={field.type}
+                      {...fieldProps}
+                      value={
+                        typeof fieldValue === "string" || typeof fieldValue === "number"
+                          ? String(fieldValue)
+                          : undefined
+                      }
+                    />
+                  );
               }
             })}
           </div>
         </section>
 
-        <div style={{ display: "flex", gap: "var(--spacing-3)", marginTop: "var(--spacing-8)", justifyContent: "flex-end" }}>
+        <div
+          style={{
+            display: "flex",
+            gap: "var(--spacing-3)",
+            marginTop: "var(--spacing-8)",
+            justifyContent: "flex-end",
+          }}
+        >
           {currentStep > 0 && (
             <Button variant="secondary" type="button" onClick={handleBack} disabled={loading}>
               Back

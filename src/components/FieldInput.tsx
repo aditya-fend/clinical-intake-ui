@@ -1,8 +1,9 @@
 "use client";
 
-import { forwardRef, InputHTMLAttributes, LabelHTMLAttributes, useId } from "react";
+import { forwardRef, InputHTMLAttributes, useId } from "react";
 import { z } from "zod";
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- referenced through z.infer
 const FieldInputSchema = z.object({
   value: z.string().optional(),
   defaultValue: z.string().optional(),
@@ -26,8 +27,8 @@ const FieldInputSchema = z.object({
   "aria-describedby": z.string().optional(),
   "aria-label": z.string().optional(),
   "aria-labelledby": z.string().optional(),
-  onChange: z.custom<((v: string) => void)>().optional(),
-  onBlur: z.custom<((v: string) => void)>().optional(),
+  onChange: z.custom<(v: string) => void>().optional(),
+  onBlur: z.custom<(v: string) => void>().optional(),
 });
 
 type FieldInputProps = z.infer<typeof FieldInputSchema> & {
@@ -64,7 +65,7 @@ export const FieldInput = forwardRef<HTMLInputElement, FieldInputProps>(
       "aria-labelledby": ariaLabelledBy,
       ...rest
     },
-    ref
+    ref,
   ) => {
     const generatedId = useId();
     const id = providedId || generatedId;
@@ -93,10 +94,7 @@ export const FieldInput = forwardRef<HTMLInputElement, FieldInputProps>(
           >
             {label}
             {required && (
-              <span
-                style={{ color: "var(--color-semantic-error)", marginLeft: "var(--spacing-1)" }}
-                aria-hidden="true"
-              >
+              <span style={{ color: "var(--color-semantic-error)", marginLeft: "var(--spacing-1)" }} aria-hidden="true">
                 *
               </span>
             )}
@@ -129,25 +127,25 @@ export const FieldInput = forwardRef<HTMLInputElement, FieldInputProps>(
           aria-required={required ? "true" : "false"}
           aria-disabled={disabled ? "true" : "false"}
           aria-readonly={readOnly ? "true" : "false"}
-          style={{
-            padding: "var(--spacing-3) var(--spacing-4)",
-            fontSize: "var(--font-size-body)",
-            lineHeight: "var(--line-height-body)",
-            fontFamily: "inherit",
-            border: "1px solid",
-            borderColor: error
-              ? "var(--color-border-error)"
-              : "var(--color-border-primary)",
-            borderRadius: "var(--radius-md)",
-            backgroundColor: "var(--color-surface-primary)",
-            color: "var(--color-text-primary)",
-            width: "100%",
-            boxSizing: "border-box",
-            transition: "border-color var(--transition-fast), box-shadow var(--transition-fast)",
-            outline: "none",
-            opacity: disabled || readOnly ? 0.6 : 1,
-            cursor: disabled ? "not-allowed" : readOnly ? "default" : "text",
-          } as React.CSSProperties}
+          style={
+            {
+              padding: "var(--spacing-3) var(--spacing-4)",
+              fontSize: "var(--font-size-body)",
+              lineHeight: "var(--line-height-body)",
+              fontFamily: "inherit",
+              border: "1px solid",
+              borderColor: error ? "var(--color-border-error)" : "var(--color-border-primary)",
+              borderRadius: "var(--radius-md)",
+              backgroundColor: "var(--color-surface-primary)",
+              color: "var(--color-text-primary)",
+              width: "100%",
+              boxSizing: "border-box",
+              transition: "border-color var(--transition-fast), box-shadow var(--transition-fast)",
+              outline: "none",
+              opacity: disabled || readOnly ? 0.6 : 1,
+              cursor: disabled ? "not-allowed" : readOnly ? "default" : "text",
+            } as React.CSSProperties
+          }
           {...rest}
         />
         {error && (
@@ -185,7 +183,7 @@ export const FieldInput = forwardRef<HTMLInputElement, FieldInputProps>(
         )}
       </div>
     );
-  }
+  },
 );
 
 FieldInput.displayName = "FieldInput";

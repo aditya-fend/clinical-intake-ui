@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useMemo, useCallback, Fragment } from "react";
+import { useState, useMemo, Fragment } from "react";
 import { Button } from "./Button";
-import { FieldSelect, SelectOption } from "./FieldSelect";
+import { FieldSelect } from "./FieldSelect";
 import { FieldInput } from "./FieldInput";
 
 export interface AuditLogEntry {
@@ -62,9 +62,10 @@ export function AuditLogViewer({
     let result = [...entries];
 
     if (filters.actor) {
-      result = result.filter((e) =>
-        e.actor.name.toLowerCase().includes(filters.actor!.toLowerCase()) ||
-        e.actor.id.toLowerCase().includes(filters.actor!.toLowerCase())
+      result = result.filter(
+        (e) =>
+          e.actor.name.toLowerCase().includes(filters.actor!.toLowerCase()) ||
+          e.actor.id.toLowerCase().includes(filters.actor!.toLowerCase()),
       );
     }
     if (filters.action) {
@@ -87,7 +88,7 @@ export function AuditLogViewer({
           e.action.toLowerCase().includes(search) ||
           e.resource.toLowerCase().includes(search) ||
           e.resourceId.toLowerCase().includes(search) ||
-          JSON.stringify(e.details).toLowerCase().includes(search)
+          JSON.stringify(e.details).toLowerCase().includes(search),
       );
     }
 
@@ -106,9 +107,7 @@ export function AuditLogViewer({
         if (bVal == null) return sortConfig.direction === "asc" ? 1 : -1;
 
         if (typeof aVal === "string" && typeof bVal === "string") {
-          return sortConfig.direction === "asc"
-            ? aVal.localeCompare(bVal)
-            : bVal.localeCompare(aVal);
+          return sortConfig.direction === "asc" ? aVal.localeCompare(bVal) : bVal.localeCompare(aVal);
         }
         if (typeof aVal === "number" && typeof bVal === "number") {
           return sortConfig.direction === "asc" ? aVal - bVal : bVal - aVal;
@@ -238,7 +237,7 @@ export function AuditLogViewer({
           onChange={(v: string) => handleFilterChange({ resource: v || undefined })}
           aria-label="Filter by resource"
         />
-        <div style={{ display: "flex", gap: "var(--spacing-2)" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--spacing-2)" }}>
           <FieldInput
             type="date"
             placeholder="From"
@@ -258,10 +257,17 @@ export function AuditLogViewer({
         </div>
       </div>
 
-      <div style={{ overflowX: "auto", border: "1px solid var(--color-border-primary)", borderRadius: "var(--radius-md)" }}>
+      <div
+        style={{ overflowX: "auto", border: "1px solid var(--color-border-primary)", borderRadius: "var(--radius-md)" }}
+      >
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "var(--font-size-body-sm)" }}>
           <thead>
-            <tr style={{ background: "var(--color-surface-secondary)", borderBottom: "2px solid var(--color-border-primary)" }}>
+            <tr
+              style={{
+                background: "var(--color-surface-secondary)",
+                borderBottom: "2px solid var(--color-border-primary)",
+              }}
+            >
               {columns.map((col) => (
                 <th
                   key={col.key}
@@ -578,7 +584,10 @@ export function AuditLogViewer({
       </div>
 
       {totalPages > 1 && (
-        <nav aria-label="Pagination" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "var(--spacing-2)" }}>
+        <nav
+          aria-label="Pagination"
+          style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "var(--spacing-2)" }}
+        >
           <Button
             variant="secondary"
             size="sm"
@@ -615,7 +624,13 @@ export function AuditLogViewer({
           >
             Next
           </Button>
-          <span style={{ marginLeft: "var(--spacing-4)", fontSize: "var(--font-size-body-sm)", color: "var(--color-text-secondary)" }}>
+          <span
+            style={{
+              marginLeft: "var(--spacing-4)",
+              fontSize: "var(--font-size-body-sm)",
+              color: "var(--color-text-secondary)",
+            }}
+          >
             Page {currentPage} of {totalPages} · {filteredEntries.length} entries
           </span>
         </nav>

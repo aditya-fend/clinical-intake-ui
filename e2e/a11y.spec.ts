@@ -17,7 +17,7 @@ const stories = [
   "components-escalationbanner--all-priorities",
 ];
 
-const serious = (violations: { impact: string | null | undefined }[]) =>
+const serious = <T extends { impact?: string | null }>(violations: T[]) =>
   violations.filter((v) => v.impact === "serious" || v.impact === "critical");
 
 test.describe("Accessibility - pages", () => {
@@ -25,7 +25,10 @@ test.describe("Accessibility - pages", () => {
     test(`${path} has no serious/critical violations`, async ({ page }) => {
       await page.goto(path);
       const results = await new AxeBuilder({ page }).analyze();
-      expect(serious(results.violations), JSON.stringify(serious(results.violations).map((v: { id: string }) => v.id))).toEqual([]);
+      expect(
+        serious(results.violations),
+        JSON.stringify(serious(results.violations).map((v: { id: string }) => v.id)),
+      ).toEqual([]);
     });
   }
 });
@@ -36,7 +39,10 @@ test.describe("Accessibility - key stories", () => {
       await page.goto(story(id));
       await page.waitForSelector("#storybook-root > *", { state: "visible", timeout: 15000 });
       const results = await new AxeBuilder({ page }).analyze();
-      expect(serious(results.violations), JSON.stringify(serious(results.violations).map((v: { id: string }) => v.id))).toEqual([]);
+      expect(
+        serious(results.violations),
+        JSON.stringify(serious(results.violations).map((v: { id: string }) => v.id)),
+      ).toEqual([]);
     });
   }
 });

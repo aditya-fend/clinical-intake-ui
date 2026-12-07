@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- referenced through z.infer
 const SkeletonSchema = z.object({
   variant: z.enum(["text", "circular", "rectangular", "table-row", "card"]).optional(),
   width: z.union([z.string(), z.number()]).optional(),
@@ -42,7 +43,8 @@ export function Skeleton({
   "aria-label": ariaLabel = "Loading",
 }: SkeletonProps) {
   const baseStyle: React.CSSProperties = {
-    background: "linear-gradient(90deg, var(--color-surface-secondary) 25%, var(--color-surface-hover) 50%, var(--color-surface-secondary) 75%)",
+    background:
+      "linear-gradient(90deg, var(--color-surface-secondary) 25%, var(--color-surface-hover) 50%, var(--color-surface-secondary) 75%)",
     backgroundSize: "200% 100%",
     animation: "shimmer 1.5s infinite",
     width: typeof width === "number" ? `${width}px` : width,
@@ -80,13 +82,7 @@ export function Skeleton({
   }
 
   return (
-    <div
-      className={className}
-      role="status"
-      aria-label={ariaLabel}
-      aria-busy="true"
-      style={baseStyle}
-    >
+    <div className={className} role="status" aria-label={ariaLabel} aria-busy="true" style={baseStyle}>
       <style>{`
         @keyframes shimmer {
           0% { background-position: 200% 0; }
@@ -115,7 +111,14 @@ export function SkeletonTableRow({ columns = 5, dense = false }: { columns?: num
 
 export function SkeletonCard({ lines = 4, image = true }: { lines?: number; image?: boolean }) {
   return (
-    <div style={{ border: "1px solid var(--color-border-primary)", borderRadius: "var(--radius-lg)", overflow: "hidden", background: "var(--color-surface-primary)" }}>
+    <div
+      style={{
+        border: "1px solid var(--color-border-primary)",
+        borderRadius: "var(--radius-lg)",
+        overflow: "hidden",
+        background: "var(--color-surface-primary)",
+      }}
+    >
       {image && <Skeleton variant="rectangular" width="100%" height="160px" />}
       <div style={{ padding: "var(--spacing-4)" }}>
         <Skeleton variant="text" width="40%" />

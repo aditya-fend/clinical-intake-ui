@@ -27,19 +27,105 @@ export interface ToastContextType {
 const ToastContext = createContext<ToastContextType | undefined>(undefined);
 
 const typeStyles: Record<ToastType, React.CSSProperties> = {
-  success: { background: "var(--color-semantic-success-bg)", borderColor: "var(--color-semantic-success)", color: "var(--color-semantic-success)" },
-  error: { background: "var(--color-semantic-error-bg)", borderColor: "var(--color-semantic-error)", color: "var(--color-semantic-error)" },
-  warning: { background: "var(--color-semantic-warning-bg)", borderColor: "var(--color-semantic-warning)", color: "var(--color-semantic-warning)" },
-  info: { background: "var(--color-semantic-info-bg)", borderColor: "var(--color-semantic-info)", color: "var(--color-semantic-info)" },
-  default: { background: "var(--color-surface-secondary)", borderColor: "var(--color-border-primary)", color: "var(--color-text-primary)" },
+  success: {
+    background: "var(--color-semantic-success-bg)",
+    borderColor: "var(--color-semantic-success)",
+    color: "var(--color-semantic-success)",
+  },
+  error: {
+    background: "var(--color-semantic-error-bg)",
+    borderColor: "var(--color-semantic-error)",
+    color: "var(--color-semantic-error)",
+  },
+  warning: {
+    background: "var(--color-semantic-warning-bg)",
+    borderColor: "var(--color-semantic-warning)",
+    color: "var(--color-semantic-warning)",
+  },
+  info: {
+    background: "var(--color-semantic-info-bg)",
+    borderColor: "var(--color-semantic-info)",
+    color: "var(--color-semantic-info)",
+  },
+  default: {
+    background: "var(--color-surface-secondary)",
+    borderColor: "var(--color-border-primary)",
+    color: "var(--color-text-primary)",
+  },
 };
 
 const typeIcons: Record<ToastType, React.ReactNode> = {
-  success: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>,
-  error: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="12" r="10" /><line x1="15" y1="9" x2="9" y2="15" /><line x1="9" y1="9" x2="15" y2="15" /></svg>,
-  warning: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /><line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg>,
-  info: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4M12 8h.01" /></svg>,
-  default: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4M12 8h.01" /></svg>,
+  success: (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      aria-hidden="true"
+    >
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+  ),
+  error: (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="10" />
+      <line x1="15" y1="9" x2="9" y2="15" />
+      <line x1="9" y1="9" x2="15" y2="15" />
+    </svg>
+  ),
+  warning: (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      aria-hidden="true"
+    >
+      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+      <line x1="12" y1="9" x2="12" y2="13" />
+      <line x1="12" y1="17" x2="12.01" y2="17" />
+    </svg>
+  ),
+  info: (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 16v-4M12 8h.01" />
+    </svg>
+  ),
+  default: (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 16v-4M12 8h.01" />
+    </svg>
+  ),
 };
 
 export function ToastProvider({ children }: { children: ReactNode }) {
@@ -103,15 +189,7 @@ function ToastContainer({ toasts, onRemove }: ToastContainerProps) {
     const styles = typeStyles[toast.type];
     const duration = toast.duration ?? (toast.type === "error" ? 8000 : 5000);
 
-    return (
-      <ToastElement
-        key={toast.id}
-        toast={toast}
-        styles={styles}
-        duration={duration}
-        onRemove={onRemove}
-      />
-    );
+    return <ToastElement key={toast.id} toast={toast} styles={styles} duration={duration} onRemove={onRemove} />;
   });
 
   return createPortal(
@@ -135,7 +213,7 @@ function ToastContainer({ toasts, onRemove }: ToastContainerProps) {
     >
       {toastElements}
     </div>,
-    document.body
+    document.body,
   );
 }
 
@@ -201,10 +279,22 @@ function ToastElement({ toast, styles, duration, onRemove }: ToastElementProps) 
     >
       <div style={{ flexShrink: 0, marginTop: "2px" }}>{typeIcons[toast.type]}</div>
       <div style={{ flex: 1, minWidth: 0 }}>
-        <h4 style={{ margin: "0 0 var(--spacing-1)", fontSize: "var(--font-size-body-sm)", fontWeight: 600 }}>{toast.title}</h4>
-        {toast.message && <p style={{ margin: 0, fontSize: "var(--font-size-body-sm)", opacity: 0.9 }}>{toast.message}</p>}
+        <h4 style={{ margin: "0 0 var(--spacing-1)", fontSize: "var(--font-size-body-sm)", fontWeight: 600 }}>
+          {toast.title}
+        </h4>
+        {toast.message && (
+          <p style={{ margin: 0, fontSize: "var(--font-size-body-sm)", opacity: 0.9 }}>{toast.message}</p>
+        )}
         {toast.action && (
-          <Button variant="ghost" size="sm" onClick={() => { toast.action!.onClick(); onRemove(toast.id); }} style={{ marginTop: "var(--spacing-2)" }}>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              toast.action!.onClick();
+              onRemove(toast.id);
+            }}
+            style={{ marginTop: "var(--spacing-2)" }}
+          >
             {toast.action.label}
           </Button>
         )}
@@ -212,11 +302,22 @@ function ToastElement({ toast, styles, duration, onRemove }: ToastElementProps) 
       <Button
         variant="ghost"
         size="sm"
-        onClick={() => { setVisible(false); setTimeout(() => onRemove(toast.id), 200); }}
+        onClick={() => {
+          setVisible(false);
+          setTimeout(() => onRemove(toast.id), 200);
+        }}
         aria-label={`Dismiss ${toast.title} notification`}
         style={{ flexShrink: 0, padding: "var(--spacing-1)", minWidth: "32px", opacity: 0.7 }}
       >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          aria-hidden="true"
+        >
           <line x1="18" y1="6" x2="6" y2="18" />
           <line x1="6" y1="6" x2="18" y2="18" />
         </svg>
@@ -242,10 +343,35 @@ function ToastElement({ toast, styles, duration, onRemove }: ToastElementProps) 
 
 export function toastHelpers() {
   return {
-    success: (title: string, message?: string, options?: Partial<Toast>) => ({ type: "success" as const, title, message, ...options }),
-    error: (title: string, message?: string, options?: Partial<Toast>) => ({ type: "error" as const, title, message, ...options }),
-    warning: (title: string, message?: string, options?: Partial<Toast>) => ({ type: "warning" as const, title, message, ...options }),
-    info: (title: string, message?: string, options?: Partial<Toast>) => ({ type: "info" as const, title, message, ...options }),
-    default: (title: string, message?: string, options?: Partial<Toast>) => ({ type: "default" as const, title, message, ...options }),
+    success: (title: string, message?: string, options?: Partial<Toast>) => ({
+      type: "success" as const,
+      title,
+      message,
+      ...options,
+    }),
+    error: (title: string, message?: string, options?: Partial<Toast>) => ({
+      type: "error" as const,
+      title,
+      message,
+      ...options,
+    }),
+    warning: (title: string, message?: string, options?: Partial<Toast>) => ({
+      type: "warning" as const,
+      title,
+      message,
+      ...options,
+    }),
+    info: (title: string, message?: string, options?: Partial<Toast>) => ({
+      type: "info" as const,
+      title,
+      message,
+      ...options,
+    }),
+    default: (title: string, message?: string, options?: Partial<Toast>) => ({
+      type: "default" as const,
+      title,
+      message,
+      ...options,
+    }),
   };
 }

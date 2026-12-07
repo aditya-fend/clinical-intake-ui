@@ -3,6 +3,7 @@
 import { forwardRef, InputHTMLAttributes, useId } from "react";
 import { z } from "zod";
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- referenced through z.infer
 const FieldCheckboxSchema = z.object({
   checked: z.boolean().optional(),
   defaultChecked: z.boolean().optional(),
@@ -48,7 +49,7 @@ export const FieldCheckbox = forwardRef<HTMLInputElement, FieldCheckboxProps>(
       "aria-labelledby": ariaLabelledBy,
       ...rest
     },
-    ref
+    ref,
   ) => {
     const generatedId = useId();
     const id = providedId || generatedId;
@@ -103,8 +104,8 @@ export const FieldCheckbox = forwardRef<HTMLInputElement, FieldCheckboxProps>(
                 borderColor: error
                   ? "var(--color-border-error)"
                   : isChecked
-                  ? "var(--color-brand-primary)"
-                  : "var(--color-border-primary)",
+                    ? "var(--color-brand-primary)"
+                    : "var(--color-border-primary)",
                 borderRadius: "var(--radius-sm)",
                 backgroundColor: isChecked ? "var(--color-brand-primary)" : "transparent",
                 transition: "all var(--transition-fast)",
@@ -228,7 +229,7 @@ export const FieldCheckbox = forwardRef<HTMLInputElement, FieldCheckboxProps>(
         )}
       </div>
     );
-  }
+  },
 );
 
 FieldCheckbox.displayName = "FieldCheckbox";

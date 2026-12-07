@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { fn } from "@storybook/test";
 import { AuditLogViewer, type AuditLogEntry } from "./AuditLogViewer";
 
 const mockEntries: AuditLogEntry[] = [
@@ -63,7 +62,12 @@ const mockEntries: AuditLogEntry[] = [
 const meta: Meta<typeof AuditLogViewer> = {
   title: "Components/AuditLogViewer",
   component: AuditLogViewer,
-  parameters: { layout: "centered", docs: { description: { component: "Virtualized audit log with sorting, filtering, pagination, and expandable rows." } } },
+  parameters: {
+    layout: "centered",
+    docs: {
+      description: { component: "Virtualized audit log with sorting, filtering, pagination, and expandable rows." },
+    },
+  },
   tags: ["autodocs"],
   argTypes: {
     loading: { control: "boolean" },

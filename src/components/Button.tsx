@@ -1,11 +1,12 @@
 "use client";
 
-import { forwardRef, ButtonHTMLAttributes, useId } from "react";
+import { forwardRef, ButtonHTMLAttributes } from "react";
 import { z } from "zod";
 
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "destructive";
 export type ButtonSize = "sm" | "md" | "lg";
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- referenced through z.infer
 const ButtonSchema = z.object({
   variant: z.enum(["primary", "secondary", "ghost", "destructive"]).optional(),
   size: z.enum(["sm", "md", "lg"]).optional(),
@@ -85,7 +86,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       "aria-pressed": ariaPressed,
       ...rest
     },
-    ref
+    ref,
   ) => {
     const isDisabled = disabled || loading;
     const baseStyle: React.CSSProperties = {
@@ -158,10 +159,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
             fill="none"
             stroke="currentColor"
             strokeWidth="2"
-            style={{
-              animation: "spin 1s linear infinite",
-              marginRight: "var(--spacing-2)",
-            }}
+            className="button-spinner"
+            style={{ marginRight: "var(--spacing-2)" }}
             aria-hidden="true"
           >
             <circle cx="12" cy="12" r="10" strokeOpacity="0.25" />
@@ -169,15 +168,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           </svg>
         )}
         {children}
-        <style>{`
-          @keyframes spin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-          }
-        `}</style>
       </button>
     );
-  }
+  },
 );
 
 Button.displayName = "Button";

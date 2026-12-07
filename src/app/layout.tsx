@@ -3,7 +3,7 @@ import "@/tokens/theme.css";
 import { ThemeProvider } from "@/lib/theme-provider";
 
 export const metadata: Metadata = {
-  title: "Clinical Intake UI — Accessible Component Library",
+  title: "Clinical Intake — Operations Console",
   description: "WCAG 2.1 AA compliant components for governed clinical intake workflows",
 };
 

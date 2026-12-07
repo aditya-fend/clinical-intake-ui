@@ -39,7 +39,15 @@ describe("EscalationBanner", () => {
   });
 
   it("hides dismiss button when not dismissible", () => {
-    render(<EscalationBanner priority="critical" message="Critical" dismissible={false} onDismiss={vi.fn()} onEscalate={vi.fn()} />);
+    render(
+      <EscalationBanner
+        priority="critical"
+        message="Critical"
+        dismissible={false}
+        onDismiss={vi.fn()}
+        onEscalate={vi.fn()}
+      />,
+    );
     expect(screen.queryByRole("button", { name: /dismiss/i })).not.toBeInTheDocument();
   });
 
@@ -57,7 +65,7 @@ describe("EscalationBannerList", () => {
           { id: "1", priority: "low", message: "First notice", onDismiss: vi.fn(), onEscalate: vi.fn() },
           { id: "2", priority: "high", message: "Second notice", onDismiss: vi.fn(), onEscalate: vi.fn() },
         ]}
-      />
+      />,
     );
     expect(screen.getByText(/first notice/i)).toBeInTheDocument();
     expect(screen.getByText(/second notice/i)).toBeInTheDocument();
@@ -67,9 +75,7 @@ describe("EscalationBannerList", () => {
     const onDismiss = vi.fn();
     const onEscalate = vi.fn();
     render(
-      <EscalationBannerList
-        banners={[{ id: "1", priority: "medium", message: "Test", onDismiss, onEscalate }]}
-      />
+      <EscalationBannerList banners={[{ id: "1", priority: "medium", message: "Test", onDismiss, onEscalate }]} />,
     );
     fireEvent.click(screen.getByRole("button", { name: /dismiss/i }));
     expect(onDismiss).toHaveBeenCalledTimes(1);

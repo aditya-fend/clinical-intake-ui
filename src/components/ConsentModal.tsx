@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Button } from "./Button";
 import { FieldCheckbox } from "./FieldCheckbox";
@@ -65,7 +65,7 @@ export function ConsentModal({
       }
       if (e.key === "Tab") {
         const focusableElements = modalRef.current?.querySelectorAll<HTMLElement>(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
         );
         if (!focusableElements || focusableElements.length === 0) return;
         const first = focusableElements[0];
@@ -114,7 +114,6 @@ export function ConsentModal({
         aria-hidden="true"
       />
       <div
-        ref={modalRef}
         style={{
           position: "relative",
           width: "100%",
@@ -128,9 +127,20 @@ export function ConsentModal({
           padding: "var(--spacing-6)",
         }}
       >
-        <header style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "var(--spacing-3)", marginBottom: "var(--spacing-4)" }}>
+        <header
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "flex-start",
+            gap: "var(--spacing-3)",
+            marginBottom: "var(--spacing-4)",
+          }}
+        >
           <div>
-            <h2 id="consent-title" style={{ fontSize: "var(--font-size-h3)", fontWeight: "var(--font-weight-h3)", margin: 0 }}>
+            <h2
+              id="consent-title"
+              style={{ fontSize: "var(--font-size-h3)", fontWeight: "var(--font-weight-h3)", margin: 0 }}
+            >
               {title}
             </h2>
             <span
@@ -145,7 +155,15 @@ export function ConsentModal({
             </span>
           </div>
           <Button variant="ghost" size="sm" onClick={onClose} disabled={loading} aria-label="Close dialog">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
               <line x1="18" y1="6" x2="6" y2="18" />
               <line x1="6" y1="6" x2="18" y2="18" />
             </svg>
@@ -163,8 +181,23 @@ export function ConsentModal({
           error={requireExplicitAction && !accepted ? "You must accept to continue" : undefined}
         />
         {showWithdrawal && (
-          <div style={{ marginTop: "var(--spacing-4)", padding: "var(--spacing-4)", background: "var(--color-semantic-warning-bg)", borderRadius: "var(--radius-md)", border: "1px solid var(--color-semantic-warning)" }}>
-            <label style={{ display: "block", fontSize: "var(--font-size-body-sm)", fontWeight: 500, marginBottom: "var(--spacing-2)" }}>
+          <div
+            style={{
+              marginTop: "var(--spacing-4)",
+              padding: "var(--spacing-4)",
+              background: "var(--color-semantic-warning-bg)",
+              borderRadius: "var(--radius-md)",
+              border: "1px solid var(--color-semantic-warning)",
+            }}
+          >
+            <label
+              style={{
+                display: "block",
+                fontSize: "var(--font-size-body-sm)",
+                fontWeight: 500,
+                marginBottom: "var(--spacing-2)",
+              }}
+            >
               Withdrawal reason (required)
             </label>
             <textarea
@@ -186,14 +219,29 @@ export function ConsentModal({
             />
           </div>
         )}
-        <div style={{ display: "flex", gap: "var(--spacing-3)", marginTop: "var(--spacing-6)", justifyContent: "flex-end", flexWrap: "wrap" }}>
+        <div
+          style={{
+            display: "flex",
+            gap: "var(--spacing-3)",
+            marginTop: "var(--spacing-6)",
+            justifyContent: "flex-end",
+            flexWrap: "wrap",
+          }}
+        >
           {loading && (
             <span
               role="status"
               aria-label="Loading"
               style={{
-                position: "absolute", width: 1, height: 1, padding: 0, margin: -1,
-                overflow: "hidden", clip: "rect(0,0,0,0)", whiteSpace: "nowrap", border: 0,
+                position: "absolute",
+                width: 1,
+                height: 1,
+                padding: 0,
+                margin: -1,
+                overflow: "hidden",
+                clip: "rect(0,0,0,0)",
+                whiteSpace: "nowrap",
+                border: 0,
               }}
             >
               Loading
@@ -204,11 +252,7 @@ export function ConsentModal({
               Cancel
             </Button>
           )}
-          <Button
-            variant="ghost"
-            onClick={() => onSubmit(false, "Declined by user")}
-            disabled={loading}
-          >
+          <Button variant="ghost" onClick={() => onSubmit(false, "Declined by user")} disabled={loading}>
             Decline
           </Button>
           {showWithdrawal ? (
@@ -220,11 +264,7 @@ export function ConsentModal({
               Confirm Withdrawal
             </Button>
           ) : (
-            <Button
-              variant="destructive"
-              onClick={() => setShowWithdrawal(true)}
-              disabled={loading || !accepted}
-            >
+            <Button variant="destructive" onClick={() => setShowWithdrawal(true)} disabled={loading || !accepted}>
               Withdraw Consent
             </Button>
           )}

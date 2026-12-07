@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen, fireEvent } from "@testing-library/react";
 import { ConsentModal, ConsentRecordDisplay, type ConsentRecord } from "./ConsentModal";
 
 const mockContent = <p>Test consent content</p>;
@@ -39,7 +39,16 @@ describe("ConsentModal", () => {
   });
 
   it("requires explicit action when requireExplicitAction", () => {
-    render(<ConsentModal isOpen={true} onClose={vi.fn()} onSubmit={vi.fn()} content={mockContent} version="1.0" requireExplicitAction />);
+    render(
+      <ConsentModal
+        isOpen={true}
+        onClose={vi.fn()}
+        onSubmit={vi.fn()}
+        content={mockContent}
+        version="1.0"
+        requireExplicitAction
+      />,
+    );
     const escapeKey = new KeyboardEvent("keydown", { key: "Escape" });
     fireEvent(screen.getByRole("dialog"), escapeKey);
     // Should not close when requireExplicitAction is true
@@ -48,17 +57,23 @@ describe("ConsentModal", () => {
   it("traps focus within modal", () => {
     render(<ConsentModal isOpen={true} onClose={vi.fn()} onSubmit={vi.fn()} content={mockContent} version="1.0" />);
     const dialog = screen.getByRole("dialog");
-    const focusableElements = dialog.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+    const focusableElements = dialog.querySelectorAll<HTMLElement>(
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+    );
     expect(focusableElements.length).toBeGreaterThan(0);
   });
 
   it("shows loading state", () => {
-    render(<ConsentModal isOpen={true} onClose={vi.fn()} onSubmit={vi.fn()} content={mockContent} version="1.0" loading />);
+    render(
+      <ConsentModal isOpen={true} onClose={vi.fn()} onSubmit={vi.fn()} content={mockContent} version="1.0" loading />,
+    );
     expect(screen.getByRole("status", { name: /loading/i })).toBeInTheDocument();
   });
 
   it("disables buttons when loading", () => {
-    render(<ConsentModal isOpen={true} onClose={vi.fn()} onSubmit={vi.fn()} content={mockContent} version="1.0" loading />);
+    render(
+      <ConsentModal isOpen={true} onClose={vi.fn()} onSubmit={vi.fn()} content={mockContent} version="1.0" loading />,
+    );
     expect(screen.getByRole("button", { name: /accept/i })).toBeDisabled();
     expect(screen.getByRole("button", { name: /decline/i })).toBeDisabled();
   });
@@ -67,7 +82,14 @@ describe("ConsentModal", () => {
 describe("ConsentRecordDisplay", () => {
   const mockRecords: ConsentRecord[] = [
     { id: "1", version: "1.0", timestamp: "2024-01-01T00:00:00Z", userAgent: "test", accepted: true },
-    { id: "2", version: "1.1", timestamp: "2024-02-01T00:00:00Z", userAgent: "test", accepted: false, withdrawnAt: "2024-03-01T00:00:00Z" },
+    {
+      id: "2",
+      version: "1.1",
+      timestamp: "2024-02-01T00:00:00Z",
+      userAgent: "test",
+      accepted: false,
+      withdrawnAt: "2024-03-01T00:00:00Z",
+    },
   ];
 
   it("renders consent records", () => {

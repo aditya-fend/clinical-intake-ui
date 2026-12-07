@@ -14,9 +14,7 @@ const mockSteps: FormStep[] = [
   {
     id: "step2",
     title: "Step 2",
-    fields: [
-      { name: "email", label: "Email", type: "email", required: true },
-    ],
+    fields: [{ name: "email", label: "Email", type: "email", required: true }],
   },
 ];
 
@@ -72,12 +70,14 @@ describe("IntakeForm", () => {
     fireEvent.click(screen.getByRole("checkbox"));
     fireEvent.click(screen.getByRole("button", { name: /accept/i }));
     await waitFor(() => {
-      expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({
-        firstName: "John",
-        lastName: "Doe",
-        email: "john@example.com",
-        consentGiven: true,
-      }));
+      expect(onSubmit).toHaveBeenCalledWith(
+        expect.objectContaining({
+          firstName: "John",
+          lastName: "Doe",
+          email: "john@example.com",
+          consentGiven: true,
+        }),
+      );
     });
   });
 
@@ -87,7 +87,14 @@ describe("IntakeForm", () => {
   });
 
   it("pre-fills initialData", () => {
-    render(<IntakeForm steps={mockSteps} consentConfig={consentConfig} onSubmit={vi.fn()} initialData={{ firstName: "Jane" }} />);
+    render(
+      <IntakeForm
+        steps={mockSteps}
+        consentConfig={consentConfig}
+        onSubmit={vi.fn()}
+        initialData={{ firstName: "Jane" }}
+      />,
+    );
     expect(screen.getByLabelText(/first name/i)).toHaveValue("Jane");
   });
 

@@ -22,14 +22,42 @@ const mockData: RowData[] = Array.from({ length: 25 }, (_, i) => ({
 
 const columns = [
   { key: "name", label: "Name", sortable: true, width: "200px" },
-  { key: "status", label: "Status", sortable: true, width: "120px", render: (v: unknown) => {
-    const val = String(v);
-    return (
-      <span style={{ display: "inline-flex", alignItems: "center", gap: "var(--spacing-1)", padding: "var(--spacing-1) var(--spacing-2)", borderRadius: "var(--radius-full)", fontSize: "var(--font-size-caption)", fontWeight: 500, background: val === "active" ? "var(--color-semantic-success-bg)" : val === "pending" ? "var(--color-semantic-warning-bg)" : "var(--color-surface-secondary)", color: val === "active" ? "var(--color-semantic-success)" : val === "pending" ? "var(--color-semantic-warning)" : "var(--color-text-tertiary)" }}>
-        {val}
-      </span>
-    );
-  }},
+  {
+    key: "status",
+    label: "Status",
+    sortable: true,
+    width: "120px",
+    render: (v: unknown) => {
+      const val = String(v);
+      return (
+        <span
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "var(--spacing-1)",
+            padding: "var(--spacing-1) var(--spacing-2)",
+            borderRadius: "var(--radius-full)",
+            fontSize: "var(--font-size-caption)",
+            fontWeight: 500,
+            background:
+              val === "active"
+                ? "var(--color-semantic-success-bg)"
+                : val === "pending"
+                  ? "var(--color-semantic-warning-bg)"
+                  : "var(--color-surface-secondary)",
+            color:
+              val === "active"
+                ? "var(--color-semantic-success)"
+                : val === "pending"
+                  ? "var(--color-semantic-warning)"
+                  : "var(--color-text-tertiary)",
+          }}
+        >
+          {val}
+        </span>
+      );
+    },
+  },
   { key: "role", label: "Role", sortable: true, width: "120px" },
   { key: "lastLogin", label: "Last Login", sortable: true, width: "140px" },
   { key: "actions", label: "Actions", sortable: true, width: "100px", align: "right" as const },
@@ -38,7 +66,14 @@ const columns = [
 const meta: Meta<typeof DataTable<RowData>> = {
   title: "Components/DataTable",
   component: DataTable,
-  parameters: { layout: "centered", docs: { description: { component: "Virtualized data table with sorting, filtering, pagination, selection, and expandable rows." } } },
+  parameters: {
+    layout: "centered",
+    docs: {
+      description: {
+        component: "Virtualized data table with sorting, filtering, pagination, selection, and expandable rows.",
+      },
+    },
+  },
   tags: ["autodocs"],
   argTypes: {
     loading: { control: "boolean" },
@@ -60,9 +95,13 @@ type Story = StoryObj<typeof DataTable<RowData>>;
 
 export const Default: Story = { args: { data: mockData, columns, keyExtractor: (r) => r.id } };
 
-export const WithSelection: Story = { args: { data: mockData, columns, keyExtractor: (r) => r.id, selectionMode: "multiple" } };
+export const WithSelection: Story = {
+  args: { data: mockData, columns, keyExtractor: (r) => r.id, selectionMode: "multiple" },
+};
 
-export const SingleSelection: Story = { args: { data: mockData, columns, keyExtractor: (r) => r.id, selectionMode: "single" } };
+export const SingleSelection: Story = {
+  args: { data: mockData, columns, keyExtractor: (r) => r.id, selectionMode: "single" },
+};
 
 export const Dense: Story = { args: { data: mockData, columns, keyExtractor: (r) => r.id, dense: true, pageSize: 5 } };
 
@@ -70,10 +109,17 @@ export const Striped: Story = { args: { data: mockData, columns, keyExtractor: (
 
 export const Loading: Story = { args: { data: [], columns, keyExtractor: (r) => r.id, loading: true } };
 
-export const Error: Story = { args: { data: [], columns, keyExtractor: (r) => r.id, error: "Failed to load data. Please retry." } };
+export const Error: Story = {
+  args: { data: [], columns, keyExtractor: (r) => r.id, error: "Failed to load data. Please retry." },
+};
 
-export const Empty: Story = { args: { data: [], columns, keyExtractor: (r) => r.id, emptyMessage: "No users found matching your criteria." } };
+export const Empty: Story = {
+  args: { data: [], columns, keyExtractor: (r) => r.id, emptyMessage: "No users found matching your criteria." },
+};
 
 export const WithRowClick: Story = { args: { data: mockData, columns, keyExtractor: (r) => r.id, onRowClick: fn() } };
 
-export const NarrowViewport: Story = { args: { data: mockData, columns, keyExtractor: (r) => r.id, pageSize: 5 }, parameters: { viewport: { defaultViewport: "mobile1" } } };
+export const NarrowViewport: Story = {
+  args: { data: mockData, columns, keyExtractor: (r) => r.id, pageSize: 5 },
+  parameters: { viewport: { defaultViewport: "mobile1" } },
+};

@@ -1,11 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { fn } from "@storybook/test";
 import { FieldCheckbox } from "./FieldCheckbox";
 
 const meta: Meta<typeof FieldCheckbox> = {
   title: "Components/FieldCheckbox",
   component: FieldCheckbox,
-  parameters: { layout: "centered", docs: { description: { component: "Accessible checkbox with label, error, hint, and indeterminate state." } } },
+  parameters: {
+    layout: "centered",
+    docs: { description: { component: "Accessible checkbox with label, error, hint, and indeterminate state." } },
+  },
   tags: ["autodocs"],
   argTypes: {
     required: { control: "boolean" },
@@ -24,7 +26,9 @@ type Story = StoryObj<typeof FieldCheckbox>;
 
 export const Default: Story = { args: { label: "I agree to the terms" } };
 export const Checked: Story = { args: { label: "I agree to the terms", defaultChecked: true } };
-export const WithError: Story = { args: { label: "I agree to the terms", error: "You must agree to continue", required: true } };
+export const WithError: Story = {
+  args: { label: "I agree to the terms", error: "You must agree to continue", required: true },
+};
 export const WithHint: Story = { args: { label: "Subscribe to newsletter", hint: "We send updates weekly" } };
 export const Required: Story = { args: { label: "Required agreement", required: true } };
 export const Disabled: Story = { args: { label: "Disabled checkbox", disabled: true } };

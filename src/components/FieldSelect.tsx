@@ -9,6 +9,7 @@ export interface SelectOption {
   disabled?: boolean;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- referenced through z.infer
 const FieldSelectSchema = z.object({
   value: z.string().optional(),
   defaultValue: z.string().optional(),
@@ -54,9 +55,8 @@ export const FieldSelect = forwardRef<HTMLSelectElement, FieldSelectProps>(
       "aria-describedby": ariaDescribedBy,
       "aria-label": ariaLabel,
       "aria-labelledby": ariaLabelledBy,
-      ...rest
     },
-    ref
+    ref,
   ) => {
     const generatedId = useId();
     const id = providedId || generatedId;
@@ -65,19 +65,23 @@ export const FieldSelect = forwardRef<HTMLSelectElement, FieldSelectProps>(
     const describedBy = [ariaDescribedBy, errorId, hintId].filter(Boolean).join(" ") || undefined;
 
     const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-      const val = multiple ? Array.from(e.target.selectedOptions).map((o) => o.value).join(",") : e.target.value;
+      const val = multiple
+        ? Array.from(e.target.selectedOptions)
+            .map((o) => o.value)
+            .join(",")
+        : e.target.value;
       onChange?.(val);
     };
 
     const handleBlur = (e: React.FocusEvent<HTMLSelectElement>) => {
-      const val = multiple ? Array.from(e.target.selectedOptions).map((o) => o.value).join(",") : e.target.value;
+      const val = multiple
+        ? Array.from(e.target.selectedOptions)
+            .map((o) => o.value)
+            .join(",")
+        : e.target.value;
       onBlur?.(val);
     };
-    const valueProps = multiple
-      ? {}
-      : value !== undefined
-      ? { value }
-      : { defaultValue: defaultValue ?? "" };
+    const valueProps = multiple ? {} : value !== undefined ? { value } : { defaultValue: defaultValue ?? "" };
 
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-2)" }}>
@@ -92,10 +96,7 @@ export const FieldSelect = forwardRef<HTMLSelectElement, FieldSelectProps>(
           >
             {label}
             {required && (
-              <span
-                style={{ color: "var(--color-semantic-error)", marginLeft: "var(--spacing-1)" }}
-                aria-hidden="true"
-              >
+              <span style={{ color: "var(--color-semantic-error)", marginLeft: "var(--spacing-1)" }} aria-hidden="true">
                 *
               </span>
             )}
@@ -118,28 +119,31 @@ export const FieldSelect = forwardRef<HTMLSelectElement, FieldSelectProps>(
           aria-labelledby={ariaLabelledBy}
           aria-required={required ? "true" : "false"}
           aria-disabled={disabled ? "true" : "false"}
-          style={{
-            padding: "var(--spacing-3) var(--spacing-4)",
-            fontSize: "var(--font-size-body)",
-            lineHeight: "var(--line-height-body)",
-            fontFamily: "inherit",
-            border: "1px solid",
-            borderColor: error ? "var(--color-border-error)" : "var(--color-border-primary)",
-            borderRadius: "var(--radius-md)",
-            backgroundColor: "var(--color-surface-primary)",
-            color: "var(--color-text-primary)",
-            width: "100%",
-            boxSizing: "border-box",
-            transition: "border-color var(--transition-fast), box-shadow var(--transition-fast)",
-            outline: "none",
-            opacity: disabled ? 0.6 : 1,
-            cursor: disabled ? "not-allowed" : "pointer",
-            appearance: "none",
-            backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E")`,
-            backgroundRepeat: "no-repeat",
-            backgroundPosition: "right var(--spacing-3) center",
-            paddingRight: "var(--spacing-10)",
-          } as React.CSSProperties}>
+          style={
+            {
+              padding: "var(--spacing-3) var(--spacing-4)",
+              fontSize: "var(--font-size-body)",
+              lineHeight: "var(--line-height-body)",
+              fontFamily: "inherit",
+              border: "1px solid",
+              borderColor: error ? "var(--color-border-error)" : "var(--color-border-primary)",
+              borderRadius: "var(--radius-md)",
+              backgroundColor: "var(--color-surface-primary)",
+              color: "var(--color-text-primary)",
+              width: "100%",
+              boxSizing: "border-box",
+              transition: "border-color var(--transition-fast), box-shadow var(--transition-fast)",
+              outline: "none",
+              opacity: disabled ? 0.6 : 1,
+              cursor: disabled ? "not-allowed" : "pointer",
+              appearance: "none",
+              backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E")`,
+              backgroundRepeat: "no-repeat",
+              backgroundPosition: "right var(--spacing-3) center",
+              paddingRight: "var(--spacing-10)",
+            } as React.CSSProperties
+          }
+        >
           {placeholder && (
             <option value="" disabled hidden>
               {placeholder}
@@ -186,7 +190,7 @@ export const FieldSelect = forwardRef<HTMLSelectElement, FieldSelectProps>(
         )}
       </div>
     );
-  }
+  },
 );
 
 FieldSelect.displayName = "FieldSelect";
