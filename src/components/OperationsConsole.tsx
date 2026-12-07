@@ -218,7 +218,8 @@ const queueColumns: Column<QueueRow>[] = [
     label: "Waiting",
     sortable: true,
     width: "100px",
-    render: (_value, row) => `${row.waitedMinutes} min`,
+    align: "right",
+    render: (_value, row) => <span style={{ fontVariantNumeric: "tabular-nums" }}>{row.waitedMinutes} min</span>,
   },
 ];
 

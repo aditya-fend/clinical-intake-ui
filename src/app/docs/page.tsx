@@ -26,7 +26,14 @@ export default function DocsPage() {
         <h1 style={{ fontSize: "var(--font-size-h1)", margin: "0 0 var(--spacing-2)", overflowWrap: "break-word" }}>
           Component Library Documentation
         </h1>
-        <p style={{ color: "var(--color-text-secondary)", fontSize: "var(--font-size-body-lg)", margin: 0 }}>
+        <p
+          style={{
+            color: "var(--color-text-secondary)",
+            fontSize: "var(--font-size-body-lg)",
+            margin: 0,
+            maxWidth: "68ch",
+          }}
+        >
           Accessible Clinical Intake Component Library — WCAG 2.1 AA compliant
         </p>
       </header>
@@ -185,6 +192,7 @@ export default function DocsPage() {
                       fontSize: "var(--font-size-body-sm)",
                       color: "var(--color-text-secondary)",
                       lineHeight: 1.6,
+                      maxWidth: "72ch",
                     }}
                   >
                     {t}
@@ -218,52 +226,52 @@ export default function DocsPage() {
           }}
         >
           <dt style={{ fontWeight: 600, color: "var(--color-text-secondary)" }}>Framework</dt>
-          <dd style={{ margin: 0, color: "var(--color-text-primary)", overflowWrap: "anywhere" }}>
+          <dd style={{ margin: 0, color: "var(--color-text-primary)", overflowWrap: "anywhere", maxWidth: "72ch" }}>
             Next.js 15.3 (App Router) + React 19
           </dd>
 
           <dt style={{ fontWeight: 600, color: "var(--color-text-secondary)" }}>Styling</dt>
-          <dd style={{ margin: 0, color: "var(--color-text-primary)", overflowWrap: "anywhere" }}>
+          <dd style={{ margin: 0, color: "var(--color-text-primary)", overflowWrap: "anywhere", maxWidth: "72ch" }}>
             CSS Custom Properties (design tokens) — no Tailwind, no CSS-in-JS
           </dd>
 
           <dt style={{ fontWeight: 600, color: "var(--color-text-secondary)" }}>Validation</dt>
-          <dd style={{ margin: 0, color: "var(--color-text-primary)", overflowWrap: "anywhere" }}>
+          <dd style={{ margin: 0, color: "var(--color-text-primary)", overflowWrap: "anywhere", maxWidth: "72ch" }}>
             Zod schemas on every component — runtime prop validation
           </dd>
 
           <dt style={{ fontWeight: 600, color: "var(--color-text-secondary)" }}>Theming</dt>
-          <dd style={{ margin: 0, color: "var(--color-text-primary)", overflowWrap: "anywhere" }}>
+          <dd style={{ margin: 0, color: "var(--color-text-primary)", overflowWrap: "anywhere", maxWidth: "72ch" }}>
             ThemeProvider with localStorage + system preference detection
           </dd>
 
           <dt style={{ fontWeight: 600, color: "var(--color-text-secondary)" }}>Modals/Toasts</dt>
-          <dd style={{ margin: 0, color: "var(--color-text-primary)", overflowWrap: "anywhere" }}>
+          <dd style={{ margin: 0, color: "var(--color-text-primary)", overflowWrap: "anywhere", maxWidth: "72ch" }}>
             ReactDOM.createPortal to document.body — avoids stacking context issues
           </dd>
 
           <dt style={{ fontWeight: 600, color: "var(--color-text-secondary)" }}>Focus Management</dt>
-          <dd style={{ margin: 0, color: "var(--color-text-primary)", overflowWrap: "anywhere" }}>
+          <dd style={{ margin: 0, color: "var(--color-text-primary)", overflowWrap: "anywhere", maxWidth: "72ch" }}>
             Manual focus trap in ConsentModal (no external dep); focus restoration on close
           </dd>
 
           <dt style={{ fontWeight: 600, color: "var(--color-text-secondary)" }}>Data Handling</dt>
-          <dd style={{ margin: 0, color: "var(--color-text-primary)", overflowWrap: "anywhere" }}>
+          <dd style={{ margin: 0, color: "var(--color-text-primary)", overflowWrap: "anywhere", maxWidth: "72ch" }}>
             Synthetic data only — no real PHI/PII in any component or story
           </dd>
 
           <dt style={{ fontWeight: 600, color: "var(--color-text-secondary)" }}>Testing</dt>
-          <dd style={{ margin: 0, color: "var(--color-text-primary)", overflowWrap: "anywhere" }}>
+          <dd style={{ margin: 0, color: "var(--color-text-primary)", overflowWrap: "anywhere", maxWidth: "72ch" }}>
             Vitest (unit), Playwright (E2E), axe-core (a11y CI on all stories)
           </dd>
 
           <dt style={{ fontWeight: 600, color: "var(--color-text-secondary)" }}>Storybook</dt>
-          <dd style={{ margin: 0, color: "var(--color-text-primary)", overflowWrap: "anywhere" }}>
+          <dd style={{ margin: 0, color: "var(--color-text-primary)", overflowWrap: "anywhere", maxWidth: "72ch" }}>
             8.6 with a11y addon, all states: default/error/disabled/loading/dense/320px/keyboard
           </dd>
 
           <dt style={{ fontWeight: 600, color: "var(--color-text-secondary)" }}>Deployment</dt>
-          <dd style={{ margin: 0, color: "var(--color-text-primary)", overflowWrap: "anywhere" }}>
+          <dd style={{ margin: 0, color: "var(--color-text-primary)", overflowWrap: "anywhere", maxWidth: "72ch" }}>
             Vercel (Next.js app + static Storybook build)
           </dd>
         </dl>

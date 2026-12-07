@@ -20,6 +20,11 @@
   --spacing-48: calc(var(--spacing-base) * 48);
   --spacing-64: calc(var(--spacing-base) * 64);
 
+  /* Type families - governed clinical console: Lexend headings, Source Sans 3 body */
+  --font-family-heading: var(--font-heading, "Lexend"), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-family-body:
+    var(--font-body, "Source Sans 3"), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
   /* Type scale */
   --font-size-display: 3.5rem;
   --line-height-display: 1.1;
@@ -192,15 +197,7 @@ html {
 
 body {
   margin: 0;
-  font-family:
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    "Helvetica Neue",
-    Arial,
-    sans-serif;
+  font-family: var(--font-family-body);
   background-color: var(--color-background-primary);
   color: var(--color-text-primary);
   line-height: var(--line-height-body);
@@ -208,6 +205,42 @@ body {
   transition:
     background-color var(--transition-normal),
     color var(--transition-normal);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-family-heading);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-weight: var(--font-weight-h1);
+}
+
+h2 {
+  font-weight: var(--font-weight-h2);
+}
+
+h3,
+h4,
+h5,
+h6 {
+  font-weight: var(--font-weight-h3);
+}
+
+/* Tabular figures keep queue waits and table numerics aligned. */
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: var(--color-brand-primary-light);
+  color: var(--color-text-primary);
 }
 
 :focus-visible {

@@ -1,8 +1,27 @@
 import type { Preview } from "@storybook/react";
-import React from "react";
+import React, { useEffect } from "react";
 import "@/tokens/theme.css";
-import { ThemeProvider } from "@/lib/theme-provider";
 import { ToastProvider } from "@/components/Toast";
+
+/** Applies the toolbar theme to the preview and keeps the canvas surface on tokens. */
+function ThemeFrame({ theme, children }: { theme: "light" | "dark"; children: React.ReactNode }) {
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
+
+  return (
+    <div
+      style={{
+        minHeight: "100vh",
+        padding: "var(--spacing-4)",
+        background: "var(--color-background-primary)",
+        color: "var(--color-text-primary)",
+      }}
+    >
+      {children}
+    </div>
+  );
+}
 
 const preview: Preview = {
   parameters: {
@@ -12,15 +31,6 @@ const preview: Preview = {
         color: /(background|color)$/i,
         date: /Date$/i,
       },
-    },
-    backgrounds: {
-      default: "light",
-      values: [
-        { name: "light", value: "#ffffff" },
-        { name: "dark", value: "#0f172a" },
-        { name: "light-secondary", value: "#f8f9fa" },
-        { name: "dark-secondary", value: "#1e293b" },
-      ],
     },
     a11y: {
       config: {
@@ -34,20 +44,20 @@ const preview: Preview = {
     },
   },
   decorators: [
-    (Story) => (
-      <ThemeProvider>
+    (Story, context) => (
+      <ThemeFrame theme={context.globals.theme === "dark" ? "dark" : "light"}>
         <ToastProvider>
-          <div style={{ padding: "var(--spacing-4)" }}>
-            <Story />
-          </div>
+          <Story />
         </ToastProvider>
-      </ThemeProvider>
+      </ThemeFrame>
     ),
   ],
+  initialGlobals: {
+    theme: "light",
+  },
   globalTypes: {
     theme: {
       description: "Global theme for components",
-      defaultValue: "light",
       toolbar: {
         title: "Theme",
         icon: "circlehollow",

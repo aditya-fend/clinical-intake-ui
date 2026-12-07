@@ -1,6 +1,21 @@
 import type { Metadata, Viewport } from "next";
+import { Lexend, Source_Sans_3 } from "next/font/google";
 import "@/tokens/theme.css";
 import { ThemeProvider } from "@/lib/theme-provider";
+
+const lexend = Lexend({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-heading",
+  display: "swap",
+});
+
+const sourceSans = Source_Sans_3({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-body",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Clinical Intake — Operations Console",
@@ -15,11 +30,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      </head>
+    <html lang="en" suppressHydrationWarning className={`${lexend.variable} ${sourceSans.variable}`}>
       <body>
         <a href="#main-content" className="skip-link">
           Skip to main content
