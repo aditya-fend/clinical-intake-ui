@@ -8,16 +8,16 @@
 
 ## Gates (all run at `482c1e4`)
 
-| Gate | Command | Result |
-| --- | --- | --- |
-| Lint | `npm run lint` | 0 errors, 0 warnings |
-| Types | `npm run typecheck` | clean (`tsc --noEmit`) |
-| Format | `npm run format:check` | clean |
-| Unit tests | `npm test` (Vitest) | 125/125 passed, 12 files |
-| Production build | `npm run build` (Next 15.5.29) | green; `/` and `/docs` static, `/api/intake` dynamic |
-| Storybook build | `npm run build-storybook` | green (~12 s) |
-| E2E + axe | `npx playwright test` | 56/56 passed (chromium + mobile-chrome) |
-| CI | GitHub Actions run `47778101718` | green — `lint, types, tests, builds` + `Playwright + axe` |
+| Gate             | Command                          | Result                                                    |
+| ---------------- | -------------------------------- | --------------------------------------------------------- |
+| Lint             | `npm run lint`                   | 0 errors, 0 warnings                                      |
+| Types            | `npm run typecheck`              | clean (`tsc --noEmit`)                                    |
+| Format           | `npm run format:check`           | clean                                                     |
+| Unit tests       | `npm test` (Vitest)              | 125/125 passed, 12 files                                  |
+| Production build | `npm run build` (Next 15.5.29)   | green; `/` and `/docs` static, `/api/intake` dynamic      |
+| Storybook build  | `npm run build-storybook`        | green (~12 s)                                             |
+| E2E + axe        | `npx playwright test`            | 56/56 passed (chromium + mobile-chrome)                   |
+| CI               | GitHub Actions run `47778101718` | green — `lint, types, tests, builds` + `Playwright + axe` |
 
 Playwright suite covers: axe WCAG 2.1 AA scans on `/`, `/docs` and 10 key stories (0 serious/critical violations), skip link, consent modal (accept/decline, focus trap), intake submit + server-side validation errors, keyboard operability, 320 px reflow with no horizontal overflow.
 
@@ -28,11 +28,13 @@ Playwright suite covers: axe WCAG 2.1 AA scans on `/`, `/docs` and 10 key storie
 `AuditLogViewer` rendered `new Date(entry.timestamp).toLocaleString()`. The server serialized in UTC, the browser re-rendered in the visitor's timezone, so the markup differed and React reported a hydration error. The page also visibly flipped timestamps after hydration.
 
 Evidence (production build, `TZ=America/New_York`):
+
 - server HTML: `12/7/2026, 3:00:00 PM`
 - hydrated DOM: `12/7/2026, 3:00:00 AM`
 - console: `Minified React error #418`
 
 Fix:
+
 - `src/lib/format.ts` — `formatTimestamp()` renders a deterministic UTC string (`YYYY-MM-DD HH:MM:SS UTC`).
 - `src/components/AuditLogViewer.tsx` uses it instead of `toLocaleString()`.
 - Regression test added in `AuditLogViewer.test.tsx`.
