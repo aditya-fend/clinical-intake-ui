@@ -35,6 +35,12 @@ describe("AuditLogViewer", () => {
     expect(screen.getByText(/nurse jones/i)).toBeInTheDocument();
   });
 
+  it("renders timestamps deterministically in UTC (SSR/hydration safe)", () => {
+    render(<AuditLogViewer entries={mockEntries} />);
+    expect(screen.getByText("2024-12-05 10:30:00 UTC")).toBeInTheDocument();
+    expect(screen.getByText("2024-12-05 11:00:00 UTC")).toBeInTheDocument();
+  });
+
   it("shows loading state", () => {
     render(<AuditLogViewer entries={[]} loading />);
     expect(screen.getByRole("status", { name: /loading/i })).toBeInTheDocument();

@@ -347,7 +347,7 @@ export function IntakeForm({
                       key={field.name}
                       {...fieldProps}
                       options={field.options || []}
-                      value={typeof fieldValue === "string" ? fieldValue : undefined}
+                      value={typeof fieldValue === "string" ? fieldValue : ""}
                     />
                   );
                 case "checkbox":
@@ -435,11 +435,7 @@ export function IntakeForm({
                       key={field.name}
                       type={field.type}
                       {...fieldProps}
-                      value={
-                        typeof fieldValue === "string" || typeof fieldValue === "number"
-                          ? String(fieldValue)
-                          : undefined
-                      }
+                      value={typeof fieldValue === "string" || typeof fieldValue === "number" ? String(fieldValue) : ""}
                     />
                   );
               }

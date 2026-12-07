@@ -4,6 +4,7 @@ import { useState, useMemo, Fragment } from "react";
 import { Button } from "./Button";
 import { FieldSelect } from "./FieldSelect";
 import { FieldInput } from "./FieldInput";
+import { formatTimestamp } from "@/lib/format";
 
 export interface AuditLogEntry {
   id: string;
@@ -339,7 +340,7 @@ export function AuditLogViewer({
                         fontSize: "var(--font-size-caption)",
                       }}
                     >
-                      {new Date(entry.timestamp).toLocaleString()}
+                      {formatTimestamp(entry.timestamp)}
                     </td>
                     <td style={{ padding: cellPadding }}>
                       <div style={{ fontWeight: 500 }}>{entry.actor.name}</div>

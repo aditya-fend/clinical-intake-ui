@@ -12,7 +12,7 @@ Next.js 15 (App Router) · React 19 · TypeScript · Storybook 8 (`@storybook/re
 npm install
 npm run dev              # Next app: http://localhost:3000 (/, /docs, /api/intake)
 npm run storybook        # Storybook: http://localhost:6006
-npm test                 # Vitest, 123 tests
+npm test                 # Vitest, 125 tests
 npm run lint             # ESLint (next/core-web-vitals + next/typescript)
 npm run format:check     # Prettier check
 npm run typecheck        # tsc --noEmit

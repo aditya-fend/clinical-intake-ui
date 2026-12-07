@@ -45,6 +45,15 @@ describe("IntakeForm", () => {
     expect(screen.getByLabelText(/email/i)).toBeInTheDocument();
   });
 
+  it("keeps inputs controlled while typing (no uncontrolled→controlled warning)", () => {
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    render(<IntakeForm steps={mockSteps} consentConfig={consentConfig} onSubmit={vi.fn()} />);
+    fireEvent.change(screen.getByLabelText(/first name/i), { target: { value: "John" } });
+    const logged = errorSpy.mock.calls.flat().map(String).join("\n");
+    expect(logged).not.toMatch(/uncontrolled input/);
+    errorSpy.mockRestore();
+  });
+
   it("goes back to previous step", () => {
     render(<IntakeForm steps={mockSteps} consentConfig={consentConfig} onSubmit={vi.fn()} />);
     fireEvent.change(screen.getByLabelText(/first name/i), { target: { value: "John" } });
