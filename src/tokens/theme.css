@@ -1,0 +1,234 @@
+/* Design tokens as CSS custom properties - generated from design-tokens.json */
+:root {
+  /* Spacing */
+  --spacing-base: 4px;
+  --spacing-0: 0;
+  --spacing-1: calc(var(--spacing-base) * 1);
+  --spacing-2: calc(var(--spacing-base) * 2);
+  --spacing-3: calc(var(--spacing-base) * 3);
+  --spacing-4: calc(var(--spacing-base) * 4);
+  --spacing-5: calc(var(--spacing-base) * 5);
+  --spacing-6: calc(var(--spacing-base) * 6);
+  --spacing-8: calc(var(--spacing-base) * 8);
+  --spacing-10: calc(var(--spacing-base) * 10);
+  --spacing-12: calc(var(--spacing-base) * 12);
+  --spacing-16: calc(var(--spacing-base) * 16);
+  --spacing-20: calc(var(--spacing-base) * 20);
+  --spacing-24: calc(var(--spacing-base) * 24);
+  --spacing-32: calc(var(--spacing-base) * 32);
+  --spacing-40: calc(var(--spacing-base) * 40);
+  --spacing-48: calc(var(--spacing-base) * 48);
+  --spacing-64: calc(var(--spacing-base) * 64);
+
+  /* Type scale */
+  --font-size-display: 3.5rem;
+  --line-height-display: 1.1;
+  --font-weight-display: 700;
+
+  --font-size-h1: 2.5rem;
+  --line-height-h1: 1.2;
+  --font-weight-h1: 700;
+
+  --font-size-h2: 2rem;
+  --line-height-h2: 1.25;
+  --font-weight-h2: 600;
+
+  --font-size-h3: 1.5rem;
+  --line-height-h3: 1.3;
+  --font-weight-h3: 600;
+
+  --font-size-h4: 1.25rem;
+  --line-height-h4: 1.35;
+  --font-weight-h4: 600;
+
+  --font-size-body-lg: 1.125rem;
+  --line-height-body-lg: 1.5;
+  --font-weight-body-lg: 400;
+
+  --font-size-body: 1rem;
+  --line-height-body: 1.5;
+  --font-weight-body: 400;
+
+  --font-size-body-sm: 0.875rem;
+  --line-height-body-sm: 1.5;
+  --font-weight-body-sm: 400;
+
+  --font-size-caption: 0.75rem;
+  --line-height-caption: 1.5;
+  --font-weight-caption: 400;
+
+  --font-size-overline: 0.625rem;
+  --line-height-overline: 1.5;
+  --font-weight-overline: 500;
+  --letter-spacing-overline: 0.1em;
+  --text-transform-overline: uppercase;
+
+  /* Radius */
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05);
+  --shadow-xl: 0 20px 25px rgba(0,0,0,0.15), 0 10px 10px rgba(0,0,0,0.04);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 200ms ease;
+  --transition-slow: 300ms ease;
+
+  /* Z-index */
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-modal: 500;
+  --z-popover: 600;
+  --z-tooltip: 700;
+  --z-toast: 800;
+}
+
+/* Light theme (default) */
+[data-theme="light"] {
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f8f9fa;
+  --color-background-tertiary: #e9ecef;
+
+  --color-surface-primary: #ffffff;
+  --color-surface-secondary: #f8f9fa;
+  --color-surface-hover: #e9ecef;
+  --color-surface-active: #dee2e6;
+
+  --color-border-primary: #dee2e6;
+  --color-border-secondary: #ced4da;
+  --color-border-focus: #2563eb;
+  --color-border-error: #dc2626;
+
+  --color-text-primary: #1a1a2e;
+  --color-text-secondary: #4b5563;
+  --color-text-tertiary: #6b7280;
+  --color-text-inverse: #ffffff;
+  --color-text-disabled: #9ca3af;
+
+  --color-brand-primary: #2563eb;
+  --color-brand-primary-hover: #1d4ed8;
+  --color-brand-primary-light: #dbeafe;
+  --color-brand-secondary: #0891b2;
+  --color-brand-secondary-hover: #0e7490;
+
+  --color-semantic-success: #166534;
+  --color-semantic-success-bg: #dcfce7;
+  --color-semantic-warning: #92400e;
+  --color-semantic-warning-bg: #fef9c3;
+  --color-semantic-error: #991b1b;
+  --color-semantic-error-bg: #fee2e2;
+  --color-semantic-info: #1e40af;
+  --color-semantic-info-bg: #dbeafe;
+
+  --color-overlay-backdrop: rgba(26, 26, 46, 0.5);
+  --color-overlay-modal: rgba(26, 26, 46, 0.8);
+
+  --shadow-focus: 0 0 0 3px var(--color-border-focus);
+}
+
+/* Dark theme */
+[data-theme="dark"] {
+  --color-background-primary: #0f172a;
+  --color-background-secondary: #1e293b;
+  --color-background-tertiary: #334155;
+
+  --color-surface-primary: #1e293b;
+  --color-surface-secondary: #334155;
+  --color-surface-hover: #475569;
+  --color-surface-active: #64748b;
+
+  --color-border-primary: #334155;
+  --color-border-secondary: #475569;
+  --color-border-focus: #60a5fa;
+  --color-border-error: #f87171;
+
+  --color-text-primary: #f1f5f9;
+  --color-text-secondary: #cbd5e1;
+  --color-text-tertiary: #94a3b8;
+  --color-text-inverse: #0f172a;
+  --color-text-disabled: #64748b;
+
+  --color-brand-primary: #3b82f6;
+  --color-brand-primary-hover: #60a5fa;
+  --color-brand-primary-light: #1e3a5f;
+  --color-brand-secondary: #06b6d4;
+  --color-brand-secondary-hover: #22d3ee;
+
+  --color-semantic-success: #86efac;
+  --color-semantic-success-bg: #14532d;
+  --color-semantic-warning: #fde68a;
+  --color-semantic-warning-bg: #713f12;
+  --color-semantic-error: #fecaca;
+  --color-semantic-error-bg: #7f1d1d;
+  --color-semantic-info: #bfdbfe;
+  --color-semantic-info-bg: #1e3a5f;
+
+  --color-overlay-backdrop: rgba(0, 0, 0, 0.7);
+  --color-overlay-modal: rgba(0, 0, 0, 0.9);
+
+  --shadow-focus: 0 0 0 3px var(--color-border-focus);
+}
+
+/* Base styles using tokens */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--color-background-primary);
+  color: var(--color-text-primary);
+  line-height: var(--line-height-body);
+  font-size: var(--font-size-body);
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--spacing-4);
+  background: var(--color-brand-primary);
+  color: var(--color-text-inverse);
+  padding: var(--spacing-2) var(--spacing-4);
+  border-radius: var(--radius-md);
+  z-index: var(--z-tooltip);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.skip-link:focus {
+  top: var(--spacing-4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
